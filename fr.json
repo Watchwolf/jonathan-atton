@@ -63,11 +63,6 @@
     },
     "experience": {
         "title": "Expériences",
-        "exp0": {
-            "date": "01/2025 – Aujourd’hui",
-            "title": "Son Espace Santé (Side project)",
-            "desc": "Application mobile pour gérer le passeport numérique des animaux et diverses fonctionnalités. <a href=\"https://sonespacesante.fr\" target=\"_blank\">sonespacesante.fr</a>"
-        },
         "exp1": {
             "date": "10/2025 – Aujourd’hui",
             "title": "Développeur sénior – TVH Consulting",
@@ -101,11 +96,6 @@
     },
     "portfolio": {
         "title": "Portfolio",
-        "project1": {
-            "title": "Son espace santé",
-            "desc": "Solution complète de gestion du bien-être et du suivi administratif pour les propriétaires d'animaux.",
-            "link": "Voir le site"
-        },
         "project2": {
             "title": "Canicompet",
             "desc": "Plateforme de gestion d'inscriptions et chronométrage de compétitions. <strong>+20 000 utilisateurs actifs</strong>.",

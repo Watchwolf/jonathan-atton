@@ -63,11 +63,6 @@
     },
     "experience": {
         "title": "Experience",
-        "exp0": {
-            "date": "01/2025 – Present",
-            "title": "Son Espace Santé (Side project)",
-            "desc": "Mobile application for managing digital pet passports and various features. <a href=\"https://sonespacesante.fr\" target=\"_blank\">sonespacesante.fr</a>"
-        },
         "exp1": {
             "date": "10/2025 – Present",
             "title": "Senior Developer – TVH Consulting",
@@ -101,11 +96,6 @@
     },
     "portfolio": {
         "title": "Portfolio",
-        "project1": {
-            "title": "Son Espace Santé",
-            "desc": "Complete health and administrative tracking solution for pet owners.",
-            "link": "Visit site"
-        },
         "project2": {
             "title": "Canicompet",
             "desc": "Registration management and timing platform for competitions. <strong>20,000+ active users</strong>.",

@@ -9,19 +9,18 @@ Senior software developer based in Alsace – Moselle (France), with multi-secto
 - Builds AI-powered applications: LLM integration, business assistants, document analysis, search and content generation.
 - Automates business processes: workflows and agents connected to existing tools (Microsoft Dynamics 365, APIs, databases).
 - Scopes AI initiatives: where AI creates real value, solution choice, GDPR and data-security compliance.
-- Background: computer-vision R&D at Eurofins (since 2018), AI features in Son Espace Santé.
+- Background: computer-vision R&D at Eurofins (since 2018), AI integration in Dynamics 365 solutions at TVH Consulting.
 
 ## Core skills
 - **Back-end**: Python / Django (REST APIs), .NET / C# (WPF), WebSocket.
 - **Front-end & mobile**: Angular, Ionic, React, PyQt.
-- **Microsoft & CRM**: Dynamics 365, Power Apps / Canvas Apps, React components for Dynamics.
+- **Microsoft & CRM**: Dynamics 365 (C# plugins, PCF), Power Apps / Canvas Apps, Azure Functions.
 - **Data & cloud**: SQL Server, MySQL, OVH, DevOps, Linux / macOS / Windows.
 - **Leadership**: project & technical organisation, team building and management, direct client relationship, autonomy & decision-making, key-account tenders, GDPR.
 - **Languages**: French (native), English (professional).
 
 ## Experience
-- **TVH Consulting** (10/2025 – present): Senior developer — Microsoft Dynamics 365, Canvas Apps, React (clients such as TotalEnergies, Guinot).
-- **Son Espace Santé** (01/2025 – present, side project, designer-developer): digital pet passport app with AI features. https://sonespacesante.com
+- **TVH Consulting** (10/2025 – present): Senior developer — Microsoft Dynamics 365: C# plugins, Azure Functions, PCF components (React), Canvas Apps (clients such as TotalEnergies, Guinot).
 - **Canicompet** (12/2016 – present, side project, founder): registration platform for canicross races, French market leader with 20,000+ users, completed by the Canichrono timing software. https://www.canicompet.com
 - **CaniGPS** (06/2020 – 02/2025, creator & technical lead): GPS tracking for dogs. https://canigps.fr
 - **Eurofins** (04/2018 – 12/2022): Senior developer, lead developer of an R&D project on automated electron-microscope analysis (computer vision, AI).
