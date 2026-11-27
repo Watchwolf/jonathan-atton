@@ -14,7 +14,7 @@ Fort de plusieurs années d’expérience dans le développement de logiciels we
 Ces dernières années, j’ai particulièrement travaillé sur des applications combinant Python/Django pour le back-end et Angular/Ionic pour le front-end, me permettant d’intervenir sur des projets nécessitant une expertise complète.
 
 Mes derniers projets :
-Site d’inscription et de chronométrage : https://racesconnect.com
+Site d’inscription et de chronométrage : https://www.canicompet.com
 Plateforme de suivi GPS pour les chiens : https://canigps.fr
 
 Je serais ravi de mettre mes compétences et mon expérience au service de votre équipe, et je reste à votre disposition pour toute information complémentaire ou un échange autour de mes motivations.
