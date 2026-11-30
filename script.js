@@ -6,6 +6,10 @@
 (() => {
     'use strict';
 
+    // Au rechargement, la course repart du départ : le navigateur ne restaure pas la position.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Personnages : le cartoon avec le chien de la silhouette par défaut ; ?style=nom essaie un autre fichier de characters/.
     const DEFAULT_STYLE = 'cartoon-chien';
@@ -1098,7 +1102,7 @@
     const styleReady = new Promise((res) => {
         if (window.GStyles && window.GStyles[STYLE_NAME]) { res(); return; }
         const el = document.createElement('script');
-        el.src = 'characters/' + STYLE_NAME + '.js?v=20261130j'; // version : évite un ancien fichier en cache
+        el.src = 'characters/' + STYLE_NAME + '.js?v=20261130k'; // version : évite un ancien fichier en cache
         el.onload = el.onerror = () => res();
         document.head.appendChild(el);
     });
