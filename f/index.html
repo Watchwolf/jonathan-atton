@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<!-- Version F — « Air » (archivée dans f/ ; la version G « Le Parcours » est à la racine)
+     Version claire, aérée et conviviale : bento léger, deux accents doux
+     (indigo = clavier, vert = terrain), typographie Onest. -->
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Jonathan Atton — Développeur fullstack sénior & sportif d'endurance</title>
+    <meta name="description" content="Développeur fullstack sénior (15+ ans), sportif d'endurance. Python/Django, Angular/Ionic, React, .NET, Microsoft Dynamics 365, IA & automatisation de processus. Fondateur de Canicompet.">
+    <meta name="author" content="Jonathan Atton">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f6f8fb">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Jonathan Atton — Développeur fullstack sénior">
+    <meta property="og:description" content="Performer au clavier comme sur le terrain. Fullstack Python/Django, Angular, React, Dynamics 365 — IA & automatisation de processus. Fondateur de Canicompet.">
+    <meta property="og:url" content="https://jonathan-atton.com/">
+    <meta property="og:image" content="https://jonathan-atton.com/images/jonathan-atton-portrait-hd.jpg">
+    <meta property="og:site_name" content="Jonathan Atton">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jonathan Atton — Développeur fullstack sénior">
+    <meta name="twitter:description" content="Performer au clavier comme sur le terrain. Fullstack, IA & automatisation, sportif d'endurance.">
+    <meta name="twitter:image" content="https://jonathan-atton.com/images/jonathan-atton-portrait-hd.jpg">
+
+    <link rel="canonical" href="https://jonathan-atton.com/">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            var t = null;
+            try { t = localStorage.getItem('theme-f'); } catch (e) { }
+            d.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Jonathan Atton",
+      "jobTitle": "Développeur fullstack sénior",
+      "url": "https://jonathan-atton.com/",
+      "image": "https://jonathan-atton.com/images/jonathan-atton-portrait-hd.jpg",
+      "email": "mailto:jonathan.atton@gmail.com",
+      "telephone": "+33620017101",
+      "address": { "@type": "PostalAddress", "addressRegion": "Alsace - Moselle", "addressCountry": "FR" },
+      "sameAs": [
+        "https://www.linkedin.com/in/jonathan-atton-4286495b/",
+        "https://github.com/Watchwolf"
+      ],
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Université de Nancy — Master 2 Ingénierie du logiciel" },
+      "worksFor": { "@type": "Organization", "name": "TVH Consulting" },
+      "knowsAbout": [
+        "Python", "Django", "Angular", "Ionic", "React", "C#", ".NET", "SQL",
+        "Microsoft Dynamics 365", "Power Apps", "Azure Functions", "WebSocket",
+        "Intelligence artificielle", "Automatisation de processus", "Intégration de LLM",
+        "RGPD", "Organisation de projet et technique", "Relation client", "Encadrement d'équipe", "Canicross", "Triathlon"
+      ]
+    }
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <!-- ================= NAV ================= -->
+    <header class="topbar">
+        <div class="nav-pill">
+            <a href="#top" class="brand" aria-label="Jonathan Atton — haut de page">
+                <span class="brand-mark" aria-hidden="true">JA</span>
+                <span class="brand-name">Jonathan Atton</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+                <a href="#profil" data-nav="profil">Profil</a>
+                <a href="#ia" data-nav="ia">IA</a>
+                <a href="#parcours" data-nav="parcours">Parcours</a>
+                <a href="#competences" data-nav="competences">Compétences</a>
+                <a href="#projets" data-nav="projets">Projets</a>
+                <a href="#sport" data-nav="sport">Sport</a>
+                <a href="#contact" data-nav="contact">Contact</a>
+            </nav>
+
+            <div class="nav-tools">
+                <button type="button" class="icon-btn theme-btn" aria-label="Activer le thème sombre">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                </button>
+                <a class="nav-cv" href="../Jonathan-Atton-CV.pdf" download><i class="fa-solid fa-arrow-down" aria-hidden="true"></i><span>CV</span></a>
+                <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ================= HERO ================= -->
+        <section id="top" class="hero">
+            <div class="wrap hero-grid">
+                <div class="hero-text">
+                    <p class="hello reveal"><span class="hello-dots" aria-hidden="true"><i class="dot dot-dev"></i><i class="dot dot-sport"></i></span>Bonjour, je suis</p>
+                    <h1 class="hero-name reveal" style="--d:1">Jonathan Atton</h1>
+                    <p class="hero-role reveal" style="--d:2">
+                        <span class="pill pill-dev"><i class="fa-solid fa-code" aria-hidden="true"></i>Développeur fullstack sénior · IA</span>
+                        <span class="pill pill-soft"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Alsace — Moselle</span>
+                    </p>
+                    <p class="hero-tagline reveal" style="--d:3">Performer <span class="hl-dev">au clavier</span> comme <span class="hl-sport">sur le terrain.</span></p>
+                    <p class="hero-lead reveal" style="--d:4">Plus de 15 ans à concevoir des applications web, mobiles et métiers, de l'idée à la production. J'y intègre aujourd'hui l'<strong>IA</strong> pour automatiser les processus et préparer vos outils aux usages de demain. Fondateur de Canicompet.</p>
+                    <div class="hero-actions reveal" style="--d:5">
+                        <a class="btn btn-primary" href="../Jonathan-Atton-CV.pdf" download><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Télécharger mon CV</a>
+                        <a class="btn btn-light" href="#contact">Me contacter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="hero-photos reveal" style="--d:2">
+                    <figure class="photo photo-office">
+                        <img src="../images/jonathan-atton-portrait-hd.jpg" alt="Jonathan Atton en tenue de bureau" width="819" height="960">
+                        <figcaption class="photo-tag"><i class="dot dot-dev" aria-hidden="true"></i>Au bureau</figcaption>
+                    </figure>
+                    <figure class="photo photo-field">
+                        <img src="../images/canicross-hd.jpg" alt="Jonathan Atton en course de canicross avec son chien" width="1086" height="724">
+                        <figcaption class="photo-tag"><i class="dot dot-sport" aria-hidden="true"></i>Sur le terrain</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="wrap">
+                <ul class="figures reveal" aria-label="Chiffres clés">
+                    <li><b><span data-count="15">15</span>+ ans</b><span>d'expérience en développement</span></li>
+                    <li><b><span data-count="20000">20 000</span>+</b><span>utilisateurs sur Canicompet</span></li>
+                    <li><b>France · Europe · Monde</b><span>championnats disputés en sport</span></li>
+                    <li><b>TVH Consulting</b><span>poste actuel · Dynamics 365 &amp; IA</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= PROFIL ================= -->
+        <section id="profil" class="section">
+            <div class="wrap">
+                <header class="sec-head reveal">
+                    <p class="eyebrow">Qui je suis</p>
+                    <h2>Profil</h2>
+                </header>
+
+                <div class="profile-grid">
+                    <div class="profile-text reveal">
+                        <p class="quote">Développeur, entrepreneur et sportif d'endurance : trois disciplines, une même exigence.</p>
+                        <p>En tant que <strong>développeur logiciel sénior</strong>, j'apporte une <strong>valeur ajoutée immédiate</strong> à votre entreprise. Mon <strong>expérience multisectorielle</strong> (banque, juridique, RGPD, ESN, laboratoire d'analyses, sport) me permet de comprendre rapidement vos enjeux métier et d'être <strong>force de proposition</strong> dès le premier jour. Mon expertise technique assure la création de solutions capables de répondre aux défis les plus complexes.</p>
+                        <p>Au-delà du code, je m'appuie sur des compétences complémentaires en stratégie décisionnelle, marketing et encadrement d'équipes. Cette <strong>vision 360°</strong> me permet de proposer des solutions innovantes, cohérentes avec vos objectifs business.</p>
+                    </div>
+
+                    <div class="duo reveal" style="--d:1">
+                        <div class="duo-col duo-dev">
+                            <h3><span class="duo-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>Au clavier</h3>
+                            <dl>
+                                <div><dt>Discipline</dt><dd>Développeur fullstack sénior</dd></div>
+                                <div><dt>Terrain de jeu</dt><dd>Web, mobile, CRM Dynamics 365</dd></div>
+                                <div><dt>Endurance</dt><dd>15+ ans de projets livrés</dd></div>
+                                <div><dt>Équipe</dt><dd>TVH Consulting</dd></div>
+                                <div><dt>Créations</dt><dd>Canicompet · Canichrono · CaniGPS</dd></div>
+                                <div><dt>Point fort</dt><dd>Force de proposition</dd></div>
+                            </dl>
+                        </div>
+                        <div class="duo-col duo-sport">
+                            <h3><span class="duo-icon" aria-hidden="true"><i class="fa-solid fa-person-running"></i></span>Sur le terrain</h3>
+                            <dl>
+                                <div><dt>Discipline</dt><dd>Canicross · caniVTT · triathlon · Xterra</dd></div>
+                                <div><dt>Terrain de jeu</dt><dd>Sentiers, route et eau libre</dd></div>
+                                <div><dt>Endurance</dt><dd>Championnats de France, d'Europe et du Monde</dd></div>
+                                <div><dt>Équipe</dt><dd>Cani'Compet Alsace (président)</dd></div>
+                                <div><dt>Créations</dt><dd>Canicross de Benfeld (organisateur)</dd></div>
+                                <div><dt>Point fort</dt><dd>Résilience</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= IA ================= -->
+        <section id="ia" class="section section-tint">
+            <div class="wrap">
+                <header class="sec-head reveal">
+                    <p class="eyebrow">Ce que j'apporte</p>
+                    <h2>IA &amp; automatisation</h2>
+                    <p class="sec-lead">L'IA n'est pas un simple effet de mode : elle transforme déjà la façon de concevoir des logiciels et de faire tourner une entreprise. Je m'appuie au quotidien sur les outils d'IA pour <strong>créer des applications</strong>, <strong>automatiser des processus</strong> et livrer plus vite, avec la rigueur d'un développeur sénior.</p>
+                </header>
+
+                <ul class="ai-grid">
+                    <li class="card ai-card reveal">
+                        <span class="soft-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                        <h3>Applications intelligentes</h3>
+                        <p>Intégration de modèles de langage dans vos applications : assistants métier, analyse de documents, recherche et génération de contenu.</p>
+                    </li>
+                    <li class="card ai-card reveal" style="--d:1">
+                        <span class="soft-icon soft-icon-sport" aria-hidden="true"><i class="fa-solid fa-gears"></i></span>
+                        <h3>Automatisation de processus</h3>
+                        <p>Workflows et agents connectés à vos outils existants (Dynamics 365, API, bases de données) pour supprimer les tâches répétitives.</p>
+                    </li>
+                    <li class="card ai-card reveal" style="--d:2">
+                        <span class="soft-icon soft-icon-mix" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                        <h3>Cadrage &amp; conformité</h3>
+                        <p>Identifier où l'IA crée une vraie valeur, choisir les bonnes solutions et les déployer dans le respect du RGPD et de la sécurité des données.</p>
+                    </li>
+                </ul>
+
+                <p class="ai-next reveal"><span class="pill pill-dev"><i class="fa-solid fa-forward" aria-hidden="true"></i>Et demain&nbsp;?</span> Être <strong>prêt pour les besoins IA de demain</strong>, avec une expérience ancrée dans le concret : R&amp;D en vision par ordinateur chez Eurofins dès 2018, et aujourd'hui l'intégration de l'IA dans les solutions Dynamics 365 chez TVH Consulting.</p>
+            </div>
+        </section>
+
+        <!-- ================= PARCOURS ================= -->
+        <section id="parcours" class="section">
+            <div class="wrap">
+                <header class="sec-head reveal">
+                    <p class="eyebrow">Expériences &amp; formation</p>
+                    <h2>Parcours</h2>
+                </header>
+
+                <ol class="timeline">
+                    <li class="tl-item is-current reveal">
+                        <div class="tl-card">
+                            <div class="tl-top">
+                                <span class="tl-date">10/2025 — aujourd'hui</span>
+                                <span class="pill pill-dev pill-sm"><i class="dot dot-dev" aria-hidden="true"></i>Poste actuel</span>
+                            </div>
+                            <h3>Développeur sénior <span>TVH Consulting</span></h3>
+                            <p>Intégrateur et développeur sur <strong>Microsoft Dynamics 365</strong> pour des clients grands comptes (TotalEnergies, Guinot…). J'apporte à TVH Consulting une <strong>dimension développeur</strong> : des réponses plus ciblées aux besoins des clients grâce aux <strong>plugins C#</strong>, aux <strong>fonctions Azure</strong> et aux composants <strong>PCF</strong> (Power Apps Component Framework). Je contribue aussi à l'<strong>intégration de l'IA</strong> dans les processus de l'entreprise et dans les produits livrés aux clients.</p>
+                            <ul class="tags"><li>Dynamics 365</li><li>C#</li><li>Azure Functions</li><li>PCF</li><li>React</li><li>Canvas Apps</li><li>IA</li></ul>
+                        </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <div class="tl-card">
+                            <div class="tl-top"><span class="tl-date">12/2016 — aujourd'hui</span><span class="tl-kind">Side project</span></div>
+                            <h3>Fondateur <span>Canicompet</span></h3>
+                            <p>Plateforme mobile permettant aux clubs sportifs de gérer les inscriptions et de chronométrer leurs compétitions (manuel ou automatique) en autonomie. <strong>+20 000 utilisateurs</strong>.</p>
+                            <ul class="tags"><li>Ionic</li><li>Angular</li><li>Django</li><li>DevOps</li><li>OVH</li></ul>
+                        </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <div class="tl-card">
+                            <div class="tl-top"><span class="tl-date">06/2020 — 02/2025</span><span class="tl-kind">Entrepreneur</span></div>
+                            <h3>Créateur &amp; responsable technique <span>CaniGPS</span></h3>
+                            <p>Solution de suivi GPS pour chiens : localisation en temps réel, clôtures virtuelles, alertes et suivi d'activité sportive.</p>
+                            <ul class="tags"><li>Ionic</li><li>Angular</li><li>Django</li><li>WebSocket</li><li>GPS</li></ul>
+                        </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <div class="tl-card">
+                            <div class="tl-top"><span class="tl-date">04/2018 — 12/2022</span></div>
+                            <h3>Développeur sénior <span>Eurofins</span></h3>
+                            <p>Leader mondial de l'analyse en laboratoire. D'abord dans l'équipe du logiciel de suivi des analyses, puis <strong>développeur principal</strong> d'un projet R&amp;D phare : l'analyse automatique par microscope électronique (vision par ordinateur, IA).</p>
+                            <ul class="tags"><li>C#</li><li>.NET</li><li>SQL Server</li><li>OpenCV</li><li>IA</li></ul>
+                        </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <div class="tl-card">
+                            <div class="tl-top"><span class="tl-date">01/2013 — 03/2018</span></div>
+                            <h3>Responsable informatique <span>ActeCil</span></h3>
+                            <p>Société spécialisée dans les audits et logiciels RGPD. Mise en place de l'environnement informatique, création d'outils SaaS (APM, CilApps) et <strong>constitution d'une équipe</strong>. Appels d'offres avec des grands comptes (Thales, groupe La Poste).</p>
+                            <ul class="tags"><li>Django</li><li>RGPD</li><li>Management</li><li>DevOps</li></ul>
+                        </div>
+                    </li>
+                    <li class="tl-item reveal">
+                        <div class="tl-card">
+                            <div class="tl-top"><span class="tl-date">01/2010 — 01/2013</span></div>
+                            <h3>Développeur <span>Euro Information</span></h3>
+                            <p>Outils web, statistiques, CMS multi-sites et applications bancaires pour le Crédit Mutuel CIC.</p>
+                            <ul class="tags"><li>C#</li><li>ASP.NET</li><li>Data</li></ul>
+                        </div>
+                    </li>
+                    <li class="tl-item is-school reveal">
+                        <div class="tl-card">
+                            <div class="tl-top"><span class="tl-date">2009</span><span class="tl-kind">Formation</span></div>
+                            <h3>Master 2 Ingénierie du logiciel <span>Nancy</span></h3>
+                            <p>Pendant mes études : contributeur au projet libre mondial Enlightenment (EFL) et participant au Google Summer of Code.</p>
+                            <ul class="tags"><li>C</li><li>C++</li><li>Open source</li></ul>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ================= COMPÉTENCES ================= -->
+        <section id="competences" class="section section-tint">
+            <div class="wrap">
+                <header class="sec-head reveal">
+                    <p class="eyebrow">Boîte à outils</p>
+                    <h2>Compétences</h2>
+                </header>
+
+                <div class="skills">
+                    <div class="card skill-group skill-main reveal">
+                        <h3><i class="dot dot-dev" aria-hidden="true"></i>Maîtrise avancée</h3>
+                        <ul class="skill-cloud">
+                            <li><img src="../images/python.png" alt="" loading="lazy">Python</li>
+                            <li><img src="../images/django.png" alt="" loading="lazy" class="logo-wide">Django</li>
+                            <li><img src="../images/angular.svg" alt="" loading="lazy">Angular</li>
+                            <li><img src="../images/ionic.png" alt="" loading="lazy" class="logo-wide">Ionic</li>
+                            <li><img src="../images/csharp.png" alt="" loading="lazy">.NET / C#</li>
+                            <li><img src="../images/Microsoft_SQL_server_logo.png" alt="" loading="lazy">SQL Server · MySQL</li>
+                            <li><i class="fa-brands fa-microsoft" aria-hidden="true"></i>Dynamics 365 <small>CRM</small></li>
+                            <li><i class="fa-brands fa-microsoft" aria-hidden="true"></i>Power Apps <small>Canvas Apps · PCF</small></li>
+                            <li class="is-ai"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>IA &amp; LLM <small>assistants · automatisation</small></li>
+                            <li><i class="fa-solid fa-plug-circle-bolt" aria-hidden="true"></i>API REST <small>intégrations</small></li>
+                        </ul>
+                    </div>
+                    <div class="card skill-group reveal" style="--d:1">
+                        <h3><i class="dot dot-mid" aria-hidden="true"></i>Maîtrise opérationnelle</h3>
+                        <ul class="skill-cloud">
+                            <li><img src="../images/react.png" alt="" loading="lazy">React</li>
+                            <li>Python / PyQt</li>
+                            <li>Azure Functions</li>
+                            <li>WebSocket</li>
+                            <li>WPF</li>
+                            <li>OVH</li>
+                            <li>DevOps</li>
+                            <li>OpenCV / Emgu</li>
+                            <li>Linux · macOS · Windows</li>
+                        </ul>
+                    </div>
+                    <div class="card skill-group reveal" style="--d:2">
+                        <h3><i class="dot dot-sport" aria-hidden="true"></i>Leadership &amp; langues</h3>
+                        <ul class="skill-cloud skill-cloud-sport">
+                            <li class="is-strong">Autonomie &amp; décision</li>
+                            <li class="is-strong">Organisation projet &amp; technique</li>
+                            <li>Encadrement d'équipe</li>
+                            <li>Relation client directe</li>
+                            <li>Réponse aux besoins clients</li>
+                            <li>Appels d'offres grands comptes</li>
+                            <li>RGPD</li>
+                            <li class="is-strong">Français — natif</li>
+                            <li>Anglais — professionnel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROJETS ================= -->
+        <section id="projets" class="section">
+            <div class="wrap">
+                <header class="sec-head reveal">
+                    <p class="eyebrow">Ce que j'ai construit</p>
+                    <h2>Projets</h2>
+                </header>
+
+                <div class="bento">
+                    <!-- Canicompet -->
+                    <article class="card project project-wide reveal">
+                        <div class="project-media"><img src="../images/canicompet-affiche.webp" alt="Affiche de Canicompet, plateforme de compétitions de canicross" loading="lazy" style="object-position:50% 22%"></div>
+                        <div class="project-body">
+                            <p class="project-meta">Fondateur · depuis 2016</p>
+                            <h3>Canicompet</h3>
+                            <p>La plateforme de gestion des compétitions de canicross : inscriptions, paiements, documents et listes de départ, gérés par les clubs en autonomie.</p>
+                            <p class="project-stat"><b><span data-count="20000">20 000</span>+</b> utilisateurs</p>
+
+                            <div class="impact">
+                                <p class="impact-title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>L'impact</p>
+                                <p>En 2015, les organisateurs de canicross en France géraient encore les inscriptions par <b>courrier papier et par chèque</b>. J'ai alors créé Canicompet : en quelques années, la plateforme est devenue le <b>leader en France</b> et a permis aux organisations de <b>passer à l'échelle</b>, alors que le nombre d'inscrits aux compétitions augmentait chaque saison.</p>
+                                <div class="shift">
+                                    <span class="shift-step shift-before"><small>Avant</small>Courrier papier &amp; chèques</span>
+                                    <i class="fa-solid fa-arrow-right-long arrow" aria-hidden="true"></i>
+                                    <span class="shift-step shift-after"><small>Après</small>Tout en ligne, automatisé</span>
+                                </div>
+                                <p class="chips-label">Automatisé</p>
+                                <ul class="tags"><li>Inscriptions</li><li>Paiements</li><li>Validation des documents</li><li>Listes de départ</li></ul>
+                            </div>
+                            <a class="project-link" href="https://www.canicompet.com" target="_blank" rel="noopener noreferrer">Voir www.canicompet.com <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Canichrono -->
+                    <article class="card project project-wide reveal">
+                        <div class="project-media"><img src="../images/canichrono-timing.jpg" alt="Chronométrage d'une course de canicross avec Canichrono" loading="lazy" style="object-position:50% 72%"></div>
+                        <div class="project-body">
+                            <p class="project-meta">Chronométrage · compatible Canicompet</p>
+                            <h3>Canichrono</h3>
+                            <p>Le logiciel utilisé par les organisations de canicross pour chronométrer l'épreuve le jour J.</p>
+                            <div class="impact">
+                                <p class="impact-title"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>L'impact</p>
+                                <p>En complément de Canicompet, qui gère les inscriptions en amont, Canichrono prend le relais <b>le jour de la course</b> : chronométrage manuel ou <b>automatique à puces</b>, puis <b>résultats publiés en direct en ligne</b>. Les organisateurs disposent ainsi d'une chaîne complète, de l'inscription jusqu'au classement final. Le chronométrage manuel est <b>gratuit</b>, et le logiciel peut aussi être utilisé seul.</p>
+                                <ol class="flow">
+                                    <li><small>Avant la course</small>Inscriptions · Canicompet</li>
+                                    <li class="is-current"><small>Le jour J</small>Chronométrage · Canichrono</li>
+                                    <li><small>À l'arrivée</small>Résultats en direct en ligne</li>
+                                </ol>
+                                <p class="chips-label">Fonctions</p>
+                                <ul class="tags"><li>Chronométrage manuel</li><li>Automatique à puces</li><li>Résultats live en ligne</li><li>Export des résultats</li></ul>
+                            </div>
+                            <a class="project-link" href="https://www.canicompet.com/canicompet/2" target="_blank" rel="noopener noreferrer">Découvrir le logiciel <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- CaniGPS -->
+                    <article class="card project project-small reveal">
+                        <div class="project-media"><img src="../images/canigps_apps-1024x299.png" alt="Écrans de l'application CaniGPS" loading="lazy" style="object-position:70% 50%"></div>
+                        <div class="project-body">
+                            <p class="project-meta">Créateur &amp; responsable technique · 2020 – 2025</p>
+                            <h3>CaniGPS</h3>
+                            <p>Géolocalisation temps réel, clôtures virtuelles et suivi d'activité pour chiens.</p>
+                            <a class="project-link" href="https://canigps.fr" target="_blank" rel="noopener noreferrer">canigps.fr <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- CaniClub Connect -->
+                    <article class="card project project-small reveal" style="--d:1">
+                        <div class="project-media"><img src="../images/caniclub-connect.jpg" alt="Application CaniClub Connect" loading="lazy" style="object-position:50% 70%"></div>
+                        <div class="project-body">
+                            <p class="project-meta">Application mobile</p>
+                            <h3>CaniClub Connect</h3>
+                            <p>Application pour clubs canins : membres, communication, calendrier et boutique.</p>
+                        </div>
+                    </article>
+
+                    <!-- CTA -->
+                    <a class="card project-cta reveal" style="--d:2" href="#contact">
+                        <span class="soft-icon soft-icon-mix" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        <span class="cta-title">Mon profil vous intéresse&nbsp;?</span>
+                        <span class="cta-text">Parlons de votre équipe et des projets auxquels je pourrais contribuer.</span>
+                        <span class="cta-go">Me contacter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SPORT ================= -->
+        <section id="sport" class="section section-tint section-sport">
+            <div class="wrap">
+                <header class="sec-head reveal">
+                    <p class="eyebrow eyebrow-sport">Hors du clavier</p>
+                    <h2>Sport</h2>
+                </header>
+
+                <div class="gallery">
+                    <figure class="shot shot-main reveal">
+                        <img src="../images/FCAB2D79-2C3F-43FF-BF05-7690E92FD2E2_1_105_c-1024x683.jpeg" alt="Jonathan Atton en compétition de canicross" loading="lazy" width="1024" height="683">
+                        <figcaption><b>Canicross</b> Championnats de France, d'Europe et du Monde</figcaption>
+                    </figure>
+                    <figure class="shot reveal" style="--d:1">
+                        <img src="../images/E3CB5563-38F4-49E4-92AA-5CBF122BCEBA_1_105_c-1024x683.jpeg" alt="Jonathan Atton lors de la transition d'un triathlon" loading="lazy" width="1024" height="683">
+                        <figcaption><b>Triathlon</b> Transition natation → vélo</figcaption>
+                    </figure>
+                    <figure class="shot reveal" style="--d:2">
+                        <img src="../images/DFAD2798-CE25-41A5-9EF6-79DEAA083C6F_1_105_c-1-1024x684.jpeg" alt="Jonathan Atton franchissant l'arrivée d'une course Xterra" loading="lazy" width="1024" height="684">
+                        <figcaption><b>Xterra</b> Ligne d'arrivée</figcaption>
+                    </figure>
+                </div>
+
+                <div class="sport-text">
+                    <div class="reveal">
+                        <p class="quote quote-sport">L'endurance, sur les sentiers comme en production.</p>
+                        <p>Athlète passionné, je pratique le canicross, le caniVTT, le triathlon et le Xterra, et j'ai participé à plusieurs <strong>championnats de France, d'Europe et du Monde</strong>.</p>
+                        <p>Le sport m'apporte résilience, régularité et le goût des objectifs ambitieux : les mêmes qualités que j'applique à chaque projet.</p>
+                    </div>
+                    <ul class="facts reveal" style="--d:1">
+                        <li><span class="soft-icon soft-icon-sport soft-icon-sm" aria-hidden="true"><i class="fa-solid fa-users"></i></span><span><small>Club</small>Président de Cani'Compet Alsace</span></li>
+                        <li><span class="soft-icon soft-icon-sport soft-icon-sm" aria-hidden="true"><i class="fa-solid fa-flag-checkered"></i></span><span><small>Organisation</small><a href="https://canicrossdebenfeld.canicompet.com/" target="_blank" rel="noopener noreferrer">Canicross de Benfeld ↗</a></span></li>
+                        <li><span class="soft-icon soft-icon-sport soft-icon-sm" aria-hidden="true"><i class="fa-solid fa-person-biking"></i></span><span><small>Disciplines</small>Canicross · caniVTT · triathlon · Xterra</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section">
+            <div class="wrap">
+                <header class="sec-head reveal">
+                    <p class="eyebrow">Parlons-en</p>
+                    <h2>Contact</h2>
+                </header>
+
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <p class="quote">Une opportunité, une question&nbsp;?</p>
+                        <p>Opportunité, échange technique ou simple question : écrivez-moi, je serai ravi d'en discuter.</p>
+                        <ul class="contact-list">
+                            <li><span class="soft-icon soft-icon-sm" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span><span><small>Email</small><a href="mailto:jonathan.atton@gmail.com">jonathan.atton@gmail.com</a></span></li>
+                            <li><span class="soft-icon soft-icon-sm" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><span><small>Téléphone</small><a href="tel:+33620017101">+33 6 20 01 71 01</a></span></li>
+                            <li><span class="soft-icon soft-icon-sm" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><span><small>Secteur</small>Alsace — Moselle, France</span></li>
+                            <li><span class="soft-icon soft-icon-sm" aria-hidden="true"><i class="fa-solid fa-link"></i></span><span><small>En ligne</small><span class="links"><a href="https://www.linkedin.com/in/jonathan-atton-4286495b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Watchwolf" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="card form-card reveal" style="--d:1">
+                        <form id="contactForm" class="form" novalidate>
+                            <div class="row">
+                                <label class="field"><span>Prénom</span><input type="text" name="firstName" autocomplete="given-name" required></label>
+                                <label class="field"><span>Nom</span><input type="text" name="lastName" autocomplete="family-name" required></label>
+                            </div>
+                            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+                            <label class="field"><span>Sujet</span><input type="text" name="subject" required></label>
+                            <label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+                            <p class="form-error" role="alert" hidden></p>
+                            <button type="submit" class="btn btn-primary btn-wide"><span class="btn-label">Envoyer le message</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                        </form>
+                        <div class="form-ok" hidden>
+                            <span class="soft-icon soft-icon-sport soft-icon-lg" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                            <h3>Message envoyé&nbsp;!</h3>
+                            <p>Merci pour votre message. Je vous réponds dans les plus brefs délais.</p>
+                            <button type="button" class="btn btn-light" data-form-again>Envoyer un autre message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>© 2026 Jonathan Atton · Développeur fullstack sénior &amp; sportif d'endurance</p>
+            <a href="#top" class="to-top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Haut de page</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
