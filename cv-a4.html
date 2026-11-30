@@ -7,438 +7,792 @@
 <title>CV — Jonathan Atton</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
-/* CV A4 — reprend les tokens de la version F « Air » (indigo = clavier, vert = terrain).
-   Pensé pour le papier : texte courant à 9,5 pt, rien sous 7,5 pt, lisible en noir et blanc.
-   La colonne principale précède la colonne latérale dans le HTML, et aucun élément
-   n'est positionné : les logiciels de tri lisent ainsi le nom, le profil et le
-   parcours en premier, dans l'ordre. */
+/* CV A4 — version imprimable du site « Le Parcours » (version G).
+   Même monde que le site : le bandeau du haut est le parcours entier vu de loin, de l'aube
+   (2009) à la nuit (l'arrivée), avec les bâtiments de chaque employeur, le profil de la course
+   et ses balises, Jonathan et son chien. Dessous, les panneaux du site deviennent les blocs du
+   CV : mêmes balises (forme + couleur par étape), mêmes dossards, même typographie (Archivo).
+   Pour le papier et les logiciels de tri : tout le texte est du vrai texte, dans l'ordre de
+   lecture (nom, profil, parcours, puis la colonne de droite) ; seul le décor est une image.
+   Texte courant à 8,3–8,5 pt, rien sous 6 pt ; les balises se distinguent par leur forme, donc
+   le CV reste lisible imprimé en noir et blanc.
+   Production du PDF : Chrome sans écran, « Imprimer en PDF » de cette page servie en http
+   (le script dessine le bandeau avant l'impression), sans en-têtes ni pieds de page. */
 :root {
-    --font: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --side: #f3f5fa;
-    --line: rgba(20, 32, 51, 0.12);
-    --text: #152033;
-    --text-2: #3a4658;
-    --muted: #5d6879;
-    --dev: #5b5bd6;
-    --dev-ink: #3f3fb4;
-    --dev-tint: #eef0ff;
-    --sport-ink: #0b7556;
-    --sport-tint: #e7f7f0;
+    --ink: #15122b;
+    --ink-2: #4d4a66;
+    --ink-3: #6e6b85;
+    --mist: #f4f3f8;
+    --line: rgba(21, 18, 43, .14);
+    --red: #d8262f;
+    --blue: #2457c5;
+    --yellow: #f2b705;
+    --green: #17824a;
+    --leash: #ff6a1a;
+    --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
 }
 
 @page { size: A4; margin: 0; }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
 body {
     font-family: var(--font);
-    font-size: 9pt;
-    line-height: 1.38;
-    color: var(--text-2);
-    background: #d9dee7;
+    font-size: 8.3pt;
+    line-height: 1.32;
+    /* Archivo a des espaces étroites : sans ce léger ajout, les logiciels qui lisent le PDF
+       collent les mots entre eux (« TVHConsulting »). */
+    word-spacing: .1em;
+    color: var(--ink-2);
+    background: #d6d5df;
 }
-
 a { color: inherit; text-decoration: none; }
-strong { color: var(--text); font-weight: 600; }
+b, strong { color: var(--ink); font-weight: 650; }
 
 .page {
+    position: relative;
     width: 210mm;
     height: 297mm;
     margin: 10mm auto;
     background: #fff;
-    display: grid;
-    grid-template-columns: 62mm 1fr;
     overflow: hidden;
-    box-shadow: 0 10px 40px -10px rgba(20, 32, 51, 0.3);
+    box-shadow: 0 10px 40px -10px rgba(21, 18, 43, .35);
 }
-
 @media print {
     body { background: #fff; }
     .page { margin: 0; box-shadow: none; }
 }
 
-h2 {
-    font-size: 8.5pt;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text);
-    margin-bottom: 2.2mm;
+/* ================= Bandeau : le parcours vu de loin ================= */
+.hero {
+    height: 57mm;
+    padding: 7.6mm 9mm 0 10mm;
     display: flex;
-    align-items: center;
-    gap: 2.4mm;
+    justify-content: space-between;
+    align-items: flex-start;
+    color: #fff;
+    background: #2a2550 center / 100% 100% no-repeat;
 }
-h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.id { padding-top: .6mm; }
+.id-row { display: flex; align-items: center; gap: 3.2mm; }
+/* Place du dossard « JA » : il est dessiné dans le décor (une image), pour que les logiciels
+   de tri ne lisent pas « JA » comme un prénom. */
+.bib-space { flex: none; width: 11mm; height: 8mm; }
+.id h1 {
+    font-size: 25pt;
+    line-height: 1;
+    font-weight: 850;
+    font-stretch: 125%;
+    letter-spacing: -.012em;
+    color: #fff;
+}
+.id .role {
+    margin-top: 2.6mm;
+    font-size: 11pt;
+    line-height: 1.2;
+    font-weight: 650;
+    word-spacing: .16em;
+}
+.id .tag { margin-top: 1mm; font-size: 9pt; color: #fff; }
 
-/* ================= Colonne principale ================= */
-.main {
-    grid-column: 2;
-    grid-row: 1;
-    padding: 10mm 9mm 8mm 8mm;
-    display: flex;
-    flex-direction: column;
-    gap: 4.2mm;
-    font-size: 9.5pt;
-}
-.main h2 { color: var(--dev-ink); }
-
-header h1 {
-    font-size: 24pt;
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-}
-header .role {
-    margin-top: 1.4mm;
-    font-size: 12pt;
-    font-weight: 600;
-    color: var(--dev-ink);
-}
-header .tagline {
-    margin-top: 0.8mm;
-    font-size: 10pt;
-    color: var(--muted);
-}
-header .tagline em { font-style: normal; color: var(--sport-ink); font-weight: 600; }
-
-.stats {
-    display: grid;
-    grid-template-columns: 0.85fr 0.95fr 1.2fr 1fr;
-    gap: 2mm;
-    margin-top: 3mm;
-}
-.stat {
-    border: 1px solid var(--line);
-    border-radius: 3mm;
-    padding: 1.6mm 2.2mm;
-}
-.stat b { display: block; font-size: 10pt; line-height: 1.15; color: var(--text); font-weight: 700; }
-.stat span { display: block; font-size: 8pt; line-height: 1.25; color: var(--muted); margin-top: 0.4mm; }
-.stat.dev b { color: var(--dev-ink); }
-.stat.sport b { color: var(--sport-ink); }
-
-.ia {
-    margin-top: 2mm;
-    background: var(--dev-tint);
-    border-radius: 2.4mm;
-    padding: 1.8mm 3mm;
-}
-.ia b { color: var(--dev-ink); font-weight: 600; }
-
-.strengths {
+.contact {
     list-style: none;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.4mm 5mm;
+    gap: .9mm;
+    justify-items: end;
+    font-size: 7.6pt;
+    line-height: 1.2;
 }
-.strengths li {
-    border-left: 0.7mm solid var(--dev);
-    padding-left: 2.4mm;
-    font-size: 8.5pt;
-    line-height: 1.3;
-    color: var(--muted);
-}
-.strengths b { display: block; font-size: 9.5pt; font-weight: 600; color: var(--text); }
+.contact li { display: flex; align-items: center; gap: 1.6mm; }
+.contact svg { width: 3mm; height: 3mm; flex: none; stroke: #fff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.contact a, .contact span { font-weight: 400; }
 
-/* Expériences */
-.timeline { display: grid; gap: 2.6mm; }
-.job {
+/* Le profil de la course et ses balises (même liste que la barre du bas du site) */
+.course { position: absolute; left: 0; right: 0; top: 0; height: 57mm; pointer-events: none; }
+.stop {
+    position: absolute;
+    top: 46.4mm;
+    width: 24mm;
+    margin-left: -12mm;
     display: grid;
-    grid-template-columns: 20.5mm 1fr;
-    gap: 2.4mm;
+    justify-items: center;
+    text-align: center;
+    line-height: 1.12;
 }
-.when {
-    font-size: 8.5pt;
-    line-height: 1.3;
-    padding-top: 0.3mm;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-}
-/* Étiquette sous la date : pastille sombre pour le poste actuel, texte vert pour
-   l'entrepreneuriat. La différence de forme reste visible en noir et blanc. */
-.when small {
-    display: block;
-    margin-top: 1mm;
-    font-size: 7.5pt;
-    font-weight: 600;
-    color: var(--sport-ink);
-}
-.when small.now {
-    display: inline-block;
-    padding: 0.7mm 1.4mm;
-    border-radius: 99px;
-    background: var(--dev);
-    color: #fff;
-    line-height: 1;
-}
-.job h3 { font-size: 10pt; font-weight: 500; line-height: 1.3; color: var(--text); }
-.job h3 b { font-weight: 700; color: var(--dev-ink); }
-.job .url { font-size: 8pt; font-weight: 400; color: var(--muted); margin-left: 1.4mm; }
-.job p { margin-top: 0.4mm; }
-.job ul { margin-top: 0.4mm; padding-left: 4mm; }
-.job li { padding-left: 0.6mm; }
-.job li + li { margin-top: 0.3mm; }
-.job li::marker { color: var(--dev); }
+.stop .plate { margin-bottom: .55mm; }
+.stop b { color: #fff; font-size: 6.6pt; font-weight: 850; font-stretch: 125%; font-variant-numeric: tabular-nums; }
+.stop small { display: block; font-size: 5.9pt; font-weight: 400; color: rgba(255, 255, 255, .78); white-space: nowrap; }
 
-/* ================= Colonne latérale ================= */
-.side {
-    grid-column: 1;
-    grid-row: 1;
-    background: var(--side);
-    padding: 10mm 6mm 9mm 7mm;
+/* ================= Balises (repères peints) ================= */
+.mk { display: inline-block; flex: none; width: 1.75em; height: .8em; background: var(--m, var(--red)); }
+.mk-disc { width: 1em; height: 1em; border-radius: 50%; }
+.mk-ring { width: 1.05em; height: 1.05em; border-radius: 50%; background: none; border: .25em solid var(--m); }
+.mk-tri { width: 1.2em; height: 1em; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.mk-cross { width: 1.05em; height: 1.05em; clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); }
+.mk-chev { width: 1.25em; height: .95em; clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 46%, 50% 100%, 0 46%); }
+.mk-pennant { width: 1.1em; height: .95em; background: var(--blue); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.mk-checker {
+    width: 1.5em; height: 1.125em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3' shape-rendering='crispEdges'%3E%3Crect width='4' height='3' fill='%23fff'/%3E%3Cpath fill='%2315122b' d='M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM3 1h1v1H3zM0 2h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    box-shadow: 0 0 0 .09em var(--ink);
+}
+/* un mini-dossard : cadre et quatre épingles */
+.mk-bib {
+    width: 1.5em; height: 1.08em;
+    border-radius: .12em;
+    background:
+        radial-gradient(circle, var(--ink) .1em, transparent .13em) .3em .3em / .26em .26em no-repeat,
+        radial-gradient(circle, var(--ink) .1em, transparent .13em) calc(100% - .3em) .3em / .26em .26em no-repeat,
+        radial-gradient(circle, var(--ink) .1em, transparent .13em) .3em calc(100% - .3em) / .26em .26em no-repeat,
+        radial-gradient(circle, var(--ink) .1em, transparent .13em) calc(100% - .3em) calc(100% - .3em) / .26em .26em no-repeat,
+        #fff;
+    box-shadow: inset 0 0 0 .1em var(--ink);
+}
+/* La plaque blanche des balises du parcours */
+.plate {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2em; height: 1.7em;
+    border-radius: .22em;
+    background: #fff;
+    font-size: 7.2pt;
+}
+
+/* ================= Corps ================= */
+.body {
+    height: 240mm;
+    display: grid;
+    grid-template-columns: 1fr 65mm;
+}
+.main { padding: 5mm 7mm 5mm 10mm; display: flex; flex-direction: column; gap: 4mm; font-size: 8.5pt; }
+.side { background: var(--mist); padding: 5mm 9mm 5mm 6.5mm; display: flex; flex-direction: column; gap: 4.4mm; }
+
+/* En-tête de bloc : comme l'en-tête des panneaux du site (balise + intitulé) */
+.head {
     display: flex;
-    flex-direction: column;
-    gap: 5mm;
-    border-right: 1px solid var(--line);
+    align-items: center;
+    gap: 2.2mm;
+    margin-bottom: 2mm;
+    font-size: 9.4pt;
+    line-height: 1.1;
+    font-weight: 850;
+    font-stretch: 125%;
+    color: var(--ink);
 }
+.head .sub { font-size: 7.4pt; font-weight: 400; font-stretch: 100%; color: var(--ink-3); white-space: nowrap; }
+.side .head { gap: 1.8mm; font-size: 8.6pt; font-stretch: 116%; }
+.head::after { content: ""; flex: 1; height: .3mm; background: var(--line); }
 
-.photo {
-    width: 30mm;
-    height: 30mm;
+/* Profil */
+.face {
+    float: right;
+    width: 21mm; height: 21mm;
+    margin: -1.2mm 0 2.5mm 4mm;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center 22%;
-    display: block;
-    margin: 0 auto;
-    border: 3px solid #fff;
-    box-shadow: 0 0 0 1.5px var(--dev-tint), 0 6px 18px -8px rgba(20, 32, 51, 0.35);
+    object-position: 50% 50%;
+    border: .8mm solid #fff;
+    box-shadow: 0 0 0 .3mm var(--line);
 }
+.profile h2 { font-size: 11pt; line-height: 1.15; font-weight: 700; color: var(--ink); }
+.profile p:not(.head) { margin-top: 1.3mm; }
 
-.contact { list-style: none; display: grid; gap: 1.4mm; }
-.contact li { display: grid; grid-template-columns: 4.2mm 1fr; align-items: start; gap: 1.8mm; }
-.nowrap { white-space: nowrap; }
-.contact svg { width: 3.6mm; height: 3.6mm; margin-top: 0.3mm; stroke: var(--dev); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-.qr {
+.bibs {
+    clear: both;
     display: grid;
-    grid-template-columns: 19mm 1fr;
-    align-items: center;
-    gap: 2.6mm;
-    margin-top: 3mm;
+    grid-template-columns: .8fr 1fr 1.25fr 1fr;
+    gap: 3.4mm;
+    margin-top: 2.4mm;
+    padding-top: 2mm;
+    border-top: .5mm solid var(--ink);
 }
-.qr svg { width: 19mm; height: 19mm; display: block; border-radius: 1.5mm; }
-.qr p { font-size: 8pt; line-height: 1.3; color: var(--muted); }
+.bib dt { font-size: 11pt; line-height: 1.05; font-weight: 850; font-stretch: 116%; color: var(--ink); white-space: nowrap; }
+.bib dd { margin-top: .5mm; font-size: 7pt; line-height: 1.22; color: var(--ink-2); }
 
-.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
-.chip {
-    font-size: 8.2pt;
-    line-height: 1;
-    padding: 1.1mm 2mm;
-    border-radius: 99px;
-    background: #fff;
-    border: 1px solid var(--line);
-    color: var(--text);
-    white-space: nowrap;
+/* Parcours : la balise de chaque étape (la même que dans le bandeau) dans la marge, reliée à la
+   suivante par le tracé en pointillés ; les technos suivent la date en gris, sans pastilles. */
+.trail { display: grid; }
+.job { display: grid; grid-template-columns: 6.2mm 1fr; padding-bottom: 3.4mm; }
+.job:last-child { padding-bottom: 0; }
+.job:not(:last-child) {
+    background: repeating-linear-gradient(to bottom, rgba(21, 18, 43, .3) 0 1.1mm, transparent 1.1mm 2mm) 2.4mm 4mm / .35mm calc(100% - 4.4mm) no-repeat;
 }
-.chip.strong { background: var(--dev-tint); border-color: transparent; color: var(--dev-ink); font-weight: 600; }
-
-.edu b { display: block; color: var(--text); font-weight: 600; }
-.edu span { display: block; color: var(--muted); }
-.edu-note { margin-top: 1mm; font-size: 8pt; line-height: 1.3; color: var(--muted); }
-
-.lang { display: grid; grid-template-columns: 1fr auto; row-gap: 1mm; }
-.lang b { color: var(--text); font-weight: 600; }
-.lang span { color: var(--muted); }
-
-.sport-box {
-    margin-top: auto;
-    background: var(--sport-tint);
-    border-radius: 3.5mm;
-    padding: 3.2mm 3.4mm;
-    font-size: 8.6pt;
+.job > :not(.pin) { grid-column: 2; }
+.pin { grid-row: 1 / span 9; width: 5.15mm; display: grid; place-items: center; height: 3.3mm; font-size: 6.4pt; }
+.when {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 2.4mm;
+    font-size: 7.4pt;
+    line-height: 1.25;
+    color: var(--ink-3);
 }
-.sport-box h2 { color: var(--sport-ink); }
-.sport-box h2::after { background: rgba(11, 117, 86, 0.18); }
-.sport-box p + p { margin-top: 1.4mm; }
-.sport-box b { color: var(--sport-ink); font-weight: 600; }
+.when .date { font-weight: 700; font-stretch: 116%; font-variant-numeric: tabular-nums; }
+.when .tech { font-weight: 400; }
+.when .extra { font-weight: 650; color: var(--ink-2); }
+.job h3 { margin-top: .5mm; font-size: 9.8pt; line-height: 1.22; font-weight: 700; word-spacing: .16em; color: var(--ink); }
+.job h3 .url { margin-left: 1.4mm; font-size: 7.4pt; font-weight: 400; color: var(--ink-3); }
+.job .ctx { margin-top: .35mm; }
+.job ul { margin-top: .5mm; padding-left: 3.4mm; }
+.job li { padding-left: .4mm; }
+.job li + li { margin-top: .2mm; }
+.job li::marker { color: var(--ink-3); font-size: .9em; }
+.win { color: var(--ink); font-weight: 650; }
+
+/* Colonne de droite */
+.side p:not(.head), .side li { font-size: 7.7pt; line-height: 1.3; }
+.gives { list-style: none; display: grid; gap: 1.1mm; }
+.gives b { display: block; font-size: 7.9pt; font-weight: 700; }
+.gives li { color: var(--ink-2); }
+.ia { list-style: none; display: grid; gap: 1.1mm; margin-top: 1.4mm; }
+.ia b { display: block; font-size: 7.9pt; font-weight: 700; }
+.note { color: var(--ink-2); }
+
+.level { margin: 0 0 .7mm; font-size: 7pt !important; font-weight: 700; font-stretch: 116%; color: var(--ink-3); }
+.skills2 { list-style: none; display: grid; grid-template-columns: 1.22fr .78fr; gap: .35mm 2mm; margin-bottom: 2mm; }
+.skills2.adv li { color: var(--ink); font-weight: 650; }
+
+.shots { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1mm; margin-bottom: 1.4mm; }
+.shots img { width: 100%; height: 12.5mm; object-fit: cover; border-radius: .7mm; display: block; }
+.shots img:first-child { object-position: 55% 30%; }
+.sport p + p { margin-top: .8mm; }
+.lang { margin-top: .2mm; }
+
+.qr { margin-top: auto; display: grid; grid-template-columns: 17mm 1fr; align-items: center; gap: 2.6mm; }
+.qr svg { width: 17mm; height: 17mm; display: block; border-radius: 1mm; box-shadow: 0 0 0 .3mm var(--line); }
+.qr b { display: block; font-size: 8.4pt; font-weight: 850; font-stretch: 116%; }
+.qr span { display: block; font-size: 7.4pt; line-height: 1.3; color: var(--ink-2); }
+.qr .url { white-space: nowrap; color: var(--ink); font-weight: 650; }
 </style>
 </head>
 <body>
 <div class="page">
 
-    <!-- ================= Colonne principale ================= -->
-    <main class="main">
-        <header>
-            <h1>Jonathan Atton</h1>
-            <div class="role">Lead développeur · Tech lead — fullstack &amp; IA</div>
-            <div class="tagline">Du besoin client à l'application <em>en production</em>, depuis 15 ans.</div>
-            <div class="stats">
-                <div class="stat dev"><b>15+ ans</b><span>d'expérience</span></div>
-                <div class="stat dev"><b>20 000+</b><span>utilisateurs sur Canicompet</span></div>
-                <div class="stat dev"><b>Grands comptes</b><span>TotalEnergies, Thales, La Poste</span></div>
-                <div class="stat dev"><b>Équipe montée</b><span>et encadrée chez ActeCil</span></div>
+    <!-- ================= Bandeau ================= -->
+    <header class="hero" id="hero" role="banner" aria-label="Jonathan Atton">
+        <div class="id">
+            <div class="id-row">
+                <span class="bib-space" id="bibSpace" aria-hidden="true"></span>
+                <h1>Jonathan Atton</h1>
             </div>
-        </header>
+            <p class="role">Lead développeur et tech lead, fullstack et IA</p>
+            <p class="tag">Du besoin client à l’application en production, depuis 15&nbsp;ans.</p>
+        </div>
+        <ul class="contact">
+            <li><a href="mailto:jonathan.atton@gmail.com">jonathan.atton@gmail.com</a><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></li>
+            <li><a href="tel:+33620017101">+33 6 20 01 71 01</a><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></li>
+            <li><span>Alsace — Moselle</span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></li>
+            <li><a href="https://jonathan-atton.com">jonathan-atton.com</a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></li>
+            <li><a href="https://www.linkedin.com/in/jonathan-atton-4286495b/">linkedin.com/in/jonathan-atton-4286495b</a><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></li>
+            <li><a href="https://github.com/Watchwolf">github.com/Watchwolf</a><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.1 4.9 1.4 4.9 1.4a4.8 4.8 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.4 8.5c0 5 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21"/></svg></li>
+        </ul>
+    </header>
 
-        <section>
-            <h2>Profil</h2>
-            <p>Plus de 15 ans à concevoir des applications web, mobiles et métiers, de l'idée à la production, au contact direct des clients. Une expérience multisectorielle (banque, juridique, RGPD, laboratoire, sport) pour cibler vite leurs besoins.</p>
-            <p class="ia"><b>L'IA dans le concret depuis 2018</b> : vision par ordinateur chez Eurofins, intégration aux solutions Dynamics 365 chez TVH.</p>
-        </section>
+    <div class="body">
+        <!-- ================= Colonne principale ================= -->
+        <main class="main">
+            <section class="profile">
+                <p class="head"><i class="mk mk-bib" aria-hidden="true"></i>Profil</p>
+                <img class="face" src="images/jonathan-atton-portrait-hd.jpg" data-crop=".19,.14,.5,.43" alt="Portrait de Jonathan Atton">
+                <h2>15 ans de projets, menés de bout en bout</h2>
+                <p>Je conçois des applications web, mobiles et métiers, de l’idée à la production, au contact direct des clients, dans des secteurs variés&nbsp;: banque, juridique et RGPD, laboratoire, CRM grands comptes, sport.</p>
+                <dl class="bibs">
+                    <div class="bib"><dt>15+ ans</dt><dd>d’expérience</dd></div>
+                    <div class="bib"><dt>20 000+</dt><dd>utilisateurs sur Canicompet</dd></div>
+                    <div class="bib"><dt>Grands comptes</dt><dd>TotalEnergies, Thales, La Poste</dd></div>
+                    <div class="bib"><dt>Une équipe</dt><dd>montée et encadrée</dd></div>
+                </dl>
+            </section>
 
-        <section>
-            <h2>Savoir-faire</h2>
-            <ul class="strengths">
-                <li><b>Organisation projet &amp; technique</b>Cadrage, planification, architecture</li>
-                <li><b>Encadrement d'équipe</b>Constituer et faire grandir une équipe</li>
-                <li><b>Autonomie &amp; prise de décision</b>Porter un projet de bout en bout</li>
-                <li><b>Relation client directe</b>Comprendre les enjeux métier</li>
-                <li><b>Réponse aux besoins clients</b>Du besoin à la solution ciblée</li>
-                <li><b>Appels d'offres grands comptes</b>Thales, groupe La Poste</li>
-            </ul>
-        </section>
+            <section>
+                <p class="head"><i class="mk mk-pennant" aria-hidden="true"></i>Parcours</p>
+                <div class="trail">
 
-        <section>
-            <h2>Parcours</h2>
-            <div class="timeline">
-                <article class="job">
-                    <div class="when">10/2025 —<br>auj.<small class="now">Poste actuel</small></div>
-                    <div>
-                        <h3>Développeur sénior · <b>TVH Consulting</b></h3>
-                        <p>Dynamics 365 pour des grands comptes (TotalEnergies, Guinot…).</p>
+                    <article class="job">
+                        <span class="pin" aria-hidden="true"><i class="mk" style="--m: var(--red)"></i></span>
+                        <p class="when"><span class="date">10/2025 – aujourd’hui</span><span class="tech">Dynamics 365, C#, Azure Functions, PCF, React</span></p>
+                        <h3>Développeur senior · TVH Consulting</h3>
+                        <p class="ctx">Microsoft Dynamics 365 pour des grands comptes (TotalEnergies, Guinot…).</p>
                         <ul>
-                            <li>Développé plugins C#, fonctions Azure et composants PCF <strong>au plus près des besoins clients</strong>.</li>
-                            <li>Contribué à intégrer l'IA aux processus et produits livrés.</li>
+                            <li>Plugins C# et fonctions Azure pour la logique métier.</li>
+                            <li>Composants PCF en React et Canvas Apps, dont la gestion des commandes.</li>
+                            <li>Intégration de l’IA dans les processus de l’entreprise et dans les produits livrés.</li>
                         </ul>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="job">
-                    <div class="when">12/2016 —<br>auj.<small class="ent">Side project</small></div>
-                    <div>
-                        <h3>Fondateur · <b>Canicompet</b><a class="url" href="https://www.canicompet.com">www.canicompet.com</a></h3>
-                        <p>Inscriptions et chronométrage (Canichrono) en canicross.</p>
+                    <article class="job">
+                        <span class="pin" aria-hidden="true"><i class="mk mk-cross" style="--m: var(--yellow)"></i></span>
+                        <p class="when"><span class="date">06/2020 – 02/2025</span><span class="tech">Ionic, Angular, Django, WebSocket, GPS</span></p>
+                        <h3>Créateur et responsable technique · CaniGPS<a class="url" href="https://canigps.fr">canigps.fr</a></h3>
+                        <p class="ctx">Suivi GPS des chiens, conçu du serveur aux applications mobiles&nbsp;: localisation en temps réel, clôtures virtuelles, alertes, suivi d’activité.</p>
+                    </article>
+
+                    <article class="job">
+                        <span class="pin" aria-hidden="true"><i class="mk mk-ring" style="--m: var(--green)"></i></span>
+                        <p class="when"><span class="date">04/2018 – 12/2022</span><span class="tech">C#, .NET, SQL Server, OpenCV, IA</span></p>
+                        <h3>Développeur senior · Eurofins</h3>
+                        <p class="ctx">Leader mondial de l’analyse en laboratoire.</p>
                         <ul>
-                            <li>Créé la plateforme avec les organisateurs, face aux inscriptions par courrier et chèque : <strong>leader en France, +20 000 utilisateurs</strong>.</li>
-                            <li>Automatisé l'inscription : les clubs passent à l'échelle.</li>
+                            <li>Évolutions du logiciel de suivi des analyses du laboratoire.</li>
+                            <li>Lead développeur du projet R&amp;D phare&nbsp;: l’analyse automatique au microscope électronique, grâce à la vision par ordinateur et à l’IA.</li>
+                            <li><span class="win">Solution déployée dans tous les laboratoires du groupe, en France et en Europe.</span></li>
                         </ul>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="job">
-                    <div class="when">06/2020 —<br>02/2025<small class="ent">Entrepreneur</small></div>
-                    <div>
-                        <h3>Créateur &amp; responsable technique · <b>CaniGPS</b><a class="url" href="https://canigps.fr">canigps.fr</a></h3>
-                        <p>Suivi GPS des chiens : temps réel, clôtures virtuelles, alertes, activité.</p>
-                    </div>
-                </article>
-
-                <article class="job">
-                    <div class="when">04/2018 —<br>12/2022</div>
-                    <div>
-                        <h3>Développeur sénior · <b>Eurofins</b></h3>
-                        <p>Leader mondial de l'analyse en laboratoire.</p>
+                    <article class="job">
+                        <span class="pin" aria-hidden="true"><i class="mk mk-chev" style="--m: var(--blue)"></i></span>
+                        <p class="when"><span class="date">12/2016 – aujourd’hui</span><span class="extra">projet personnel</span><span class="tech">Ionic, Angular, Django, DevOps, OVH</span></p>
+                        <h3>Créateur · Canicompet<a class="url" href="https://www.canicompet.com">canicompet.com</a></h3>
+                        <p class="ctx">La plateforme des compétitions de canicross, construite avec les clubs.</p>
                         <ul>
-                            <li>Fait évoluer le logiciel de suivi des analyses du laboratoire.</li>
-                            <li>Mené en développeur principal le projet R&amp;D phare : analyse automatique au microscope électronique (IA).</li>
+                            <li>Inscriptions, paiements, documents et listes de départ en ligne et automatisés, là où tout passait par courrier et chèque en 2015.</li>
+                            <li>Canichrono le jour J&nbsp;: chronométrage manuel ou à puces, résultats en direct.</li>
+                            <li>Leader en France, plus de 20&nbsp;000 utilisateurs.</li>
                         </ul>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="job">
-                    <div class="when">01/2013 —<br>03/2018</div>
-                    <div>
-                        <h3>Responsable informatique · <b>ActeCil</b></h3>
-                        <p>Société spécialisée dans les audits et logiciels RGPD.</p>
+                    <article class="job">
+                        <span class="pin" aria-hidden="true"><i class="mk mk-disc" style="--m: var(--red)"></i></span>
+                        <p class="when"><span class="date">01/2013 – 03/2018</span><span class="tech">Django, RGPD, management, DevOps</span></p>
+                        <h3>Responsable informatique · ActeCil</h3>
+                        <p class="ctx">Audits et logiciels de protection des données (Informatique et Libertés, puis RGPD)&nbsp;: création et direction du service informatique.</p>
                         <ul>
-                            <li>Constitué et encadré l'équipe ; mis en place l'environnement informatique et créé les outils SaaS (APM, CilApps).</li>
-                            <li>Mené les appels d'offres grands comptes (Thales, La Poste).</li>
+                            <li>Constitution et encadrement d’une équipe technique de trois personnes.</li>
+                            <li>Création des logiciels SaaS de l’entreprise (APM, CilApps).</li>
+                            <li>Réponse aux appels d’offres grands comptes, dont Thales et La Poste.</li>
                         </ul>
-                    </div>
-                </article>
+                    </article>
 
-                <article class="job">
-                    <div class="when">01/2010 —<br>01/2013</div>
-                    <div>
-                        <h3>Développeur · <b>Euro Information</b></h3>
-                        <p>Applications bancaires, outils web et CMS pour le Crédit Mutuel CIC.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-    </main>
+                    <article class="job">
+                        <span class="pin" aria-hidden="true"><i class="mk" style="--m: var(--blue)"></i></span>
+                        <p class="when"><span class="date">01/2010 – 01/2013</span><span class="tech">C#, ASP.NET, données</span></p>
+                        <h3>Développeur · Euro Information</h3>
+                        <p class="ctx">Outils internes du Crédit Mutuel CIC&nbsp;: applications bancaires, outils web et statistiques, CMS multisites pour le réseau.</p>
+                    </article>
 
-    <!-- ================= Colonne latérale ================= -->
-    <aside class="side">
-        <img class="photo" src="images/jonathan-atton-portrait-hd.jpg" alt="Jonathan Atton">
+                    <article class="job">
+                        <span class="pin" aria-hidden="true"><i class="mk mk-tri" style="--m: var(--green)"></i></span>
+                        <p class="when"><span class="date">2009</span><span class="extra">formation</span><span class="tech">C, C++, open source</span></p>
+                        <h3>Master 2 Ingénierie du logiciel · Université de Nancy</h3>
+                        <p class="ctx">Contributeur au projet libre Enlightenment (EFL, en C)&nbsp;; Google Summer of Code.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
 
-        <section>
-            <h2>Contact</h2>
-            <ul class="contact">
-                <li>
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                    <a href="mailto:jonathan.atton@gmail.com">jonathan.atton@gmail.com</a>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-                    <a href="tel:+33620017101">+33 6 20 01 71 01</a>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-                    <span>Alsace — Moselle, France</span>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-                    <a href="https://jonathan-atton.com">jonathan-atton.com</a>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
-                    <a href="https://www.linkedin.com/in/jonathan-atton-4286495b/">linkedin.com/in/<wbr><span class="nowrap">jonathan-atton-4286495b</span></a>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.1 4.9 1.4 4.9 1.4a4.8 4.8 0 0 0-.1 3.5A5.1 5.1 0 0 0 3.4 8.5c0 5 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21"/></svg>
-                    <a href="https://github.com/Watchwolf">github.com/Watchwolf</a>
-                </li>
-            </ul>
+        <!-- ================= Colonne de droite ================= -->
+        <aside class="side">
+            <section>
+                <p class="head"><i class="mk mk-ring" style="--m: var(--blue)" aria-hidden="true"></i>Compétences <span class="sub">Sac de course</span></p>
+                <p class="level">Maîtrise avancée</p>
+                <ul class="skills2 adv">
+                    <li>Python, Django</li><li>Angular, Ionic</li><li>.NET, C#</li><li>Dynamics 365</li>
+                    <li>Power Apps, PCF</li><li>IA et LLM</li><li>SQL Server, MySQL</li><li>API REST</li>
+                </ul>
+                <p class="level">Maîtrise opérationnelle</p>
+                <ul class="skills2">
+                    <li>Azure Functions</li><li>React</li><li>WebSocket</li><li>WPF</li>
+                    <li>DevOps, OVH</li><li>PyQt</li><li>OpenCV</li><li>RGPD</li>
+                </ul>
+                <p class="lang"><b>Langues</b>&nbsp;: français natif, anglais professionnel.</p>
+            </section>
+
+            <section>
+                <p class="head"><i class="mk mk-disc" style="--m: var(--yellow)" aria-hidden="true"></i>Atouts <span class="sub">Ravitaillement</span></p>
+                <ul class="gives">
+                    <li><b>Organisation projet et technique</b>Cadrage, planification, architecture.</li>
+                    <li><b>Encadrement d’équipe</b>Équipe de trois montée chez ActeCil.</li>
+                    <li><b>Autonomie et décision</b>Projet R&amp;D phare mené chez Eurofins.</li>
+                    <li><b>Relation client directe</b>Grands comptes au quotidien.</li>
+                    <li><b>Réponse aux besoins</b>Dynamics 365 sur mesure.</li>
+                    <li><b>Appels d’offres</b>Thales et le groupe La Poste.</li>
+                </ul>
+            </section>
+
+            <section>
+                <p class="head"><i class="mk mk-disc" style="--m: var(--green)" aria-hidden="true"></i>L’IA, dans le concret</p>
+                <p class="note">Dès 2018 chez Eurofins, aujourd’hui dans Dynamics 365 chez TVH.</p>
+                <ul class="ia">
+                    <li><b>Applications intelligentes</b>Assistants, analyse de documents.</li>
+                    <li><b>Automatisation de processus</b>Agents branchés sur Dynamics 365.</li>
+                    <li><b>Cadrage et conformité</b>Viser la valeur, respecter le RGPD.</li>
+                </ul>
+            </section>
+
+            <section class="sport">
+                <p class="head"><i class="mk mk-tri" style="--m: var(--red)" aria-hidden="true"></i>Hors du clavier</p>
+                <div class="shots">
+                    <img src="images/canicross-hd.jpg" data-crop="0,0,1,.84" alt="En canicross avec mon chien">
+                    <img src="images/E3CB5563-38F4-49E4-92AA-5CBF122BCEBA_1_105_c-1024x683.jpeg" alt="Transition natation-vélo d’un triathlon">
+                    <img src="images/DFAD2798-CE25-41A5-9EF6-79DEAA083C6F_1_105_c-1-1024x684.jpeg" alt="Arrivée d’une course Xterra">
+                </div>
+                <p><b>Canicross, caniVTT, triathlon, Xterra.</b> Niveau international&nbsp;: championnats de France, d’Europe et du monde, Coupes du monde de&nbsp;caniVTT.</p>
+                <p>Président du club Cani’Compet Alsace, organisateur du Canicross de Benfeld.</p>
+            </section>
+
             <a class="qr" href="https://jonathan-atton.com">
-                <svg viewBox="-2 -2 29 29" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path fill="#152033" d="M0 0h7v1h-7zM9 0h2v1h-2zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h3v1h-3zM14 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h4v1h-4zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM14 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM12 8h3v1h-3zM18 8h5v1h-5zM0 9h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM11 9h2v1h-2zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM3 10h4v1h-4zM8 10h5v1h-5zM14 10h4v1h-4zM20 10h2v1h-2zM23 10h2v1h-2zM0 11h1v1h-1zM3 11h3v1h-3zM15 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM2 12h3v1h-3zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h5v1h-5zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h3v1h-3zM0 13h2v1h-2zM5 13h1v1h-1zM7 13h4v1h-4zM12 13h2v1h-2zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM13 14h3v1h-3zM17 14h1v1h-1zM19 14h3v1h-3zM23 14h2v1h-2zM0 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM14 15h2v1h-2zM19 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h4v1h-4zM9 16h6v1h-6zM16 16h5v1h-5zM22 16h1v1h-1zM8 17h4v1h-4zM13 17h1v1h-1zM15 17h2v1h-2zM20 17h2v1h-2zM0 18h7v1h-7zM9 18h1v1h-1zM13 18h2v1h-2zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h2v1h-2zM16 19h1v1h-1zM20 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h3v1h-3zM15 20h6v1h-6zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h4v1h-4zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h2v1h-2zM20 21h5v1h-5zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h3v1h-3zM13 22h2v1h-2zM21 22h2v1h-2zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM16 23h1v1h-1zM18 23h4v1h-4zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h3v1h-3zM17 24h8v1h-8z"/></svg>
-                <p>Scannez : version interactive et projets détaillés</p>
+                <svg viewBox="-2 -2 29 29" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path fill="#15122b" d="M0 0h7v1h-7zM9 0h2v1h-2zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h3v1h-3zM14 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h4v1h-4zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM14 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM12 8h3v1h-3zM18 8h5v1h-5zM0 9h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM11 9h2v1h-2zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM3 10h4v1h-4zM8 10h5v1h-5zM14 10h4v1h-4zM20 10h2v1h-2zM23 10h2v1h-2zM0 11h1v1h-1zM3 11h3v1h-3zM15 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM2 12h3v1h-3zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h5v1h-5zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h3v1h-3zM0 13h2v1h-2zM5 13h1v1h-1zM7 13h4v1h-4zM12 13h2v1h-2zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM13 14h3v1h-3zM17 14h1v1h-1zM19 14h3v1h-3zM23 14h2v1h-2zM0 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM14 15h2v1h-2zM19 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h4v1h-4zM9 16h6v1h-6zM16 16h5v1h-5zM22 16h1v1h-1zM8 17h4v1h-4zM13 17h1v1h-1zM15 17h2v1h-2zM20 17h2v1h-2zM0 18h7v1h-7zM9 18h1v1h-1zM13 18h2v1h-2zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h2v1h-2zM16 19h1v1h-1zM20 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h3v1h-3zM15 20h6v1h-6zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h4v1h-4zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h2v1h-2zM20 21h5v1h-5zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h3v1h-3zM13 22h2v1h-2zM21 22h2v1h-2zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM16 23h1v1h-1zM18 23h4v1h-4zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h3v1h-3zM17 24h8v1h-8z"/></svg>
+                <p><b>Version animée</b><span>Le même parcours, à&nbsp;faire défiler&nbsp;:</span><span class="url">jonathan-atton.com</span></p>
             </a>
-        </section>
+        </aside>
+    </div>
 
-        <section>
-            <h2>Technique</h2>
-            <div class="chips">
-                <span class="chip strong">Python · Django</span>
-                <span class="chip strong">IA &amp; LLM</span>
-                <span class="chip strong">Angular · Ionic</span>
-                <span class="chip strong">.NET / C# · Azure</span>
-                <span class="chip strong">Dynamics 365 · PCF</span>
-                <span class="chip">React</span>
-                <span class="chip strong">SQL Server · MySQL</span>
-                <span class="chip">RGPD</span>
-                <span class="chip">API REST</span>
-                <span class="chip">WebSocket</span>
-                <span class="chip">DevOps · OVH</span>
-                <span class="chip">OpenCV</span>
-            </div>
-        </section>
-
-        <section>
-            <h2>Formation</h2>
-            <p class="edu"><b>Master 2 Ingénierie du logiciel</b><span>Université de Nancy · 2009</span></p>
-            <p class="edu-note">Contributeur au projet libre Enlightenment (EFL), Google Summer of Code</p>
-        </section>
-
-        <section>
-            <h2>Langues</h2>
-            <div class="lang">
-                <b>Français</b><span>natif</span>
-                <b>Anglais</b><span>professionnel</span>
-            </div>
-        </section>
-
-        <section class="sport-box">
-            <h2>Hors du clavier</h2>
-            <p><b>Canicross · caniVTT · triathlon · Xterra</b> — championnats de France, d'Europe et du Monde.</p>
-            <p>Président du club <b>Cani'Compet Alsace</b>, organisateur du <b>Canicross de Benfeld</b>.</p>
-        </section>
-    </aside>
+    <!-- Balises du profil de course, posées sur le décor du bandeau -->
+    <div class="course" id="course" aria-hidden="true"></div>
 </div>
+
+<script src="characters/cartoon-chien.js"></script>
+<script>
+/* Le décor du bandeau : le parcours entier, de l'aube (Départ) à la nuit (Arrivée), dessiné
+   avec les mêmes couleurs, collines et bâtiments que le site, puis Jonathan et son chien dessinés
+   par le style du site (cartoon-chien). Rendu une fois, en JPEG haute définition, dans l'image
+   #scene ; le texte du bandeau reste du vrai texte par-dessus. */
+(async () => {
+    'use strict';
+    const MMW = 210, MMH = 57, K = 4 * 96 / 25.4;            // px du canevas par mm (≈ 384 dpi)
+    const W = Math.round(MMW * K), H = Math.round(MMH * K);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const TAU = Math.PI * 2;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+    const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+    const hash = (i, s = 0) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const mm = (v) => v * K;
+    const INK = hex('#15122b');
+    const COL = { red: hex('#d8262f'), blue: hex('#2457c5'), yellow: hex('#f2b705'), green: hex('#17824a'), leash: hex('#ff6a1a'), white: [255, 255, 255], warm: hex('#ffd27a') };
+
+    // Le ciel du site (mêmes clés, en unités du monde), étalé sur la largeur de la page.
+    const SKY = [
+        { x: -400, top: '#221d4b', mid: '#6b4a8c', bot: '#f2a07b' },
+        { x: 3300, top: '#394f9a', mid: '#c07a9a', bot: '#ffcf8f' },
+        { x: 5750, top: '#3f78c4', mid: '#8fb7e3', bot: '#ffe2b8' },
+        { x: 8350, top: '#2e7cd6', mid: '#79b6ee', bot: '#dff1fb' },
+        { x: 10900, top: '#3570c0', mid: '#8fb1d6', bot: '#ffe0a0' },
+        { x: 13000, top: '#3d3a85', mid: '#d4628a', bot: '#ffb35c' },
+        { x: 14700, top: '#1f2156', mid: '#5c3a7d', bot: '#e0725f' },
+        { x: 15900, top: '#151638', mid: '#3a2c66', bot: '#9c506c' },
+        { x: 17100, top: '#0b0c26', mid: '#1b1a4a', bot: '#33285e' }
+    ].map((k) => ({ x: k.x, top: hex(k.top), mid: hex(k.mid), bot: hex(k.bot) }));
+    const worldX = (xm) => -400 + (xm / MMW) * 17500;
+    function skyAt(X) {
+        let i = 0;
+        while (i < SKY.length - 2 && X > SKY[i + 1].x) i++;
+        const a = SKY[i], b = SKY[i + 1], t = smooth(a.x, b.x, X);
+        return { top: mix(a.top, b.top, t), mid: mix(a.mid, b.mid, t), bot: mix(a.bot, b.bot, t) };
+    }
+    function colsAt(xm) {
+        const sky = skyAt(worldX(xm));
+        const far = mix(mix(sky.mid, sky.bot, 0.55), INK, 0.22);
+        return { sky, far, mid: mix(far, INK, 0.45), near: mix(far, INK, 0.66), ground: mix(far, INK, 0.84), ink: mix(far, INK, 0.95) };
+    }
+    const nightAt = (xm) => smooth(14200, 16900, worldX(xm));
+    // Dégradé horizontal qui suit la couleur d'une couche le long du parcours.
+    function layerGrad(key, y0 = 0, y1 = 0) {
+        const g = ctx.createLinearGradient(0, y0, W, y1);
+        for (let i = 0; i <= 28; i++) { const xm = (i / 28) * MMW; g.addColorStop(i / 28, rgba(colsAt(xm)[key])); }
+        return g;
+    }
+
+    await (document.fonts ? document.fonts.load('850 20px Archivo') : Promise.resolve());
+
+    // ---- Ciel : un dégradé vertical par bande de 2 px, dont les couleurs suivent la journée.
+    const SKY_H = mm(46);
+    for (let x = 0; x < W; x += 2) {
+        const s = skyAt(worldX(x / K));
+        const g = ctx.createLinearGradient(0, 0, 0, SKY_H);
+        g.addColorStop(0, rgba(s.top)); g.addColorStop(0.55, rgba(s.mid)); g.addColorStop(1, rgba(s.bot));
+        ctx.fillStyle = g; ctx.fillRect(x, 0, 2.6, H);
+    }
+
+    // ---- Étoiles : au petit matin (à gauche) et la nuit (à droite).
+    for (let i = 0; i < 220; i++) {
+        const xm = hash(i, 3) * MMW, ym = 2 + hash(i, 4) * 26;
+        const a = Math.max(nightAt(xm), (1 - smooth(-400, 2200, worldX(xm))) * 0.7) * (0.45 + 0.55 * hash(i, 6));
+        if (a < 0.05) continue;
+        const r = mm(0.12 + hash(i, 5) * 0.2);
+        ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
+        ctx.fillRect(mm(xm), mm(ym), r, r);
+    }
+
+    // ---- Soleil levant (à l'aube) et lune (le soir).
+    {
+        const sx = mm(47), sy = mm(34.5), sc = [255, 186, 120];
+        const rg = ctx.createRadialGradient(sx, sy, 0, sx, sy, mm(16));
+        rg.addColorStop(0, rgba(sc, 0.5)); rg.addColorStop(1, rgba(sc, 0));
+        ctx.fillStyle = rg; ctx.fillRect(sx - mm(16), sy - mm(16), mm(32), mm(32));
+        ctx.fillStyle = rgba(sc); ctx.beginPath(); ctx.arc(sx, sy, mm(2.6), 0, TAU); ctx.fill();
+    }
+
+    // ---- Nuages (forme du site).
+    for (const c of [{ x: 112, y: 32.2, s: 0.66 }, { x: 125, y: 26.5, s: 0.5 }, { x: 134, y: 32.6, s: 0.6 }]) {
+        const s = colsAt(c.x).sky, col = mix(mix(s.bot, COL.white, 0.55), s.mid, nightAt(c.x) * 0.8);
+        ctx.fillStyle = rgba(col, 0.8);
+        const x = mm(c.x), y = mm(c.y), r = mm(1.7 * c.s);
+        const circ = (cx, cy, rr) => { ctx.beginPath(); ctx.arc(cx, cy, rr, 0, TAU); ctx.fill(); };
+        circ(x, y, r); circ(x + r * 1.1, y + r * 0.25, r * 0.8); circ(x - r * 1.05, y + r * 0.3, r * 0.7);
+        ctx.beginPath(); ctx.roundRect(x - r * 1.7, y + r * 0.2, r * 3.6, r * 0.75, r * 0.37); ctx.fill();
+    }
+
+    // ---- Voiles sombres et doux derrière le texte du bandeau (nom, accroche, coordonnées) :
+    //      le ciel reste celui du site, mais le texte blanc garde un bon contraste.
+    const veil = (cx, cy, rx, ry, a) => {
+        ctx.save(); ctx.translate(mm(cx), mm(cy)); ctx.scale(1, ry / rx);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, mm(rx));
+        g.addColorStop(0, `rgba(21,18,43,${a})`); g.addColorStop(0.55, `rgba(21,18,43,${a * 0.9})`); g.addColorStop(1, 'rgba(21,18,43,0)');
+        ctx.fillStyle = g; ctx.fillRect(-mm(rx), -mm(rx), mm(2 * rx), mm(2 * rx)); ctx.restore();
+    };
+    veil(54, 21, 82, 20, 0.55);
+    veil(176, 20, 46, 19, 0.42);
+
+    // ---- Collines : lointaines, moyennes (avec sapins), proches (avec arbres et bâtiments).
+    const ridge = (xm, base, amp, freq, seed) => {
+        const a = Math.sin(xm * freq + seed), b = Math.sin(xm * freq * 2.71 + seed * 1.9), c = Math.sin(xm * freq * 6.3 + seed * 3.1);
+        return base - amp * (0.62 + 0.38 * (0.62 * a + 0.28 * b + 0.1 * c));
+    };
+    function fillRidge(base, amp, freq, seed, key) {
+        ctx.fillStyle = layerGrad(key);
+        ctx.beginPath(); ctx.moveTo(0, H);
+        for (let xm = -1; xm <= MMW + 1; xm += 0.5) ctx.lineTo(mm(xm), mm(ridge(xm, base, amp, freq, seed)));
+        ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    }
+    const FAR = [36.4, 6, 0.055, 1.7], MID = [41.4, 3.1, 0.11, 4.2], NEAR = [45.1, 1.5, 0.19, 2.6];
+    fillRidge(...FAR, 'far');
+    fillRidge(...MID, 'mid');
+    // sapins sur la colline moyenne
+    ctx.fillStyle = layerGrad('mid'); ctx.beginPath();
+    for (let i = 0; i < 260; i++) {
+        if (hash(i, 30) < 0.25) continue;
+        const xm = (i + hash(i, 31) * 0.7) * 0.82;
+        const gy = mm(ridge(xm, ...MID) + 0.3), h = mm(1.5 + hash(i, 32) * 1.7), w = h * 0.46, x = mm(xm);
+        ctx.moveTo(x, gy - h); ctx.lineTo(x + w * 0.34, gy - h * 0.45); ctx.lineTo(x - w * 0.34, gy - h * 0.45); ctx.closePath();
+        ctx.moveTo(x, gy - h * 0.72); ctx.lineTo(x + w * 0.5, gy); ctx.lineTo(x - w * 0.5, gy); ctx.closePath();
+    }
+    ctx.fill();
+
+    // ---- Les étapes : abscisses (mm) partagées par les bâtiments, les balises et les libellés.
+    const STOPS = [
+        { x: 10, mark: 'pennant', label: 'Départ' },
+        { x: 27, mark: 'tri', c: 'green', label: '2009', org: 'Université de Nancy', land: 'university' },
+        { x: 48, mark: 'rect', c: 'blue', label: '2010', org: 'Euro Information', land: 'tower' },
+        { x: 69, mark: 'disc', c: 'red', label: '2013', org: 'ActeCil', land: 'office' },
+        { x: 90, mark: 'chev', c: 'blue', label: '2016', org: 'Canicompet', land: 'board' },
+        { x: 111, mark: 'ring', c: 'green', label: '2018', org: 'Eurofins', land: 'lab' },
+        { x: 132, mark: 'cross', c: 'yellow', label: '2020', org: 'CaniGPS', land: 'antenna' },
+        { x: 153, mark: 'rect', c: 'red', label: '2025', org: 'TVH Consulting', land: 'glass' },
+        { x: 200, mark: 'checker', label: 'Arrivée' }
+    ];
+
+    // Bâtiments du site, à la même échelle relative (u = px du canevas par unité du monde).
+    const u = 0.62;
+    const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+    const circle = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); };
+    function windows(x0, y0, cols, rows, cw, ch, gx, gy, pal, seed) {
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            ctx.fillStyle = hash(r * 17 + c, seed) < 0.58 ? pal.lit : pal.off;
+            ctx.fillRect(x0 + c * (cw + gx), y0 + r * (ch + gy), cw, ch);
+        }
+    }
+    const LAND = {
+        university(sx, by, col, pal) {
+            const w = 230 * u, h = 88 * u;
+            ctx.fillStyle = col;
+            ctx.fillRect(sx - w / 2 - 16 * u, by - 10 * u, w + 32 * u, 14 * u);
+            ctx.fillRect(sx - w / 2 - 7 * u, by - 18 * u, w + 14 * u, 10 * u);
+            ctx.fillRect(sx - w / 2, by - 18 * u - h, w, h);
+            ctx.fillRect(sx - w / 2 - 10 * u, by - 32 * u - h, w + 20 * u, 15 * u);
+            ctx.beginPath(); ctx.moveTo(sx - w / 2 - 10 * u, by - 31 * u - h); ctx.lineTo(sx, by - 78 * u - h); ctx.lineTo(sx + w / 2 + 10 * u, by - 31 * u - h); ctx.fill();
+            ctx.fillRect(sx - 1.5 * u, by - 118 * u - h, 3 * u, 42 * u);
+            ctx.fillStyle = rgba(COL.green); ctx.fillRect(sx + 1.5 * u, by - 118 * u - h, 22 * u, 13 * u);
+            ctx.fillStyle = pal.lit;
+            for (let i = 0; i < 6; i++) ctx.fillRect(sx - w / 2 + 16 * u + i * (w - 32 * u) / 5.2 + 8 * u, by - 10 * u - h, 15 * u, h - 14 * u);
+        },
+        tower(sx, by, col, pal) {
+            const w = 84 * u, h = 270 * u;
+            ctx.fillStyle = col;
+            ctx.fillRect(sx - w / 2, by - h, w, h);
+            ctx.fillRect(sx - w * 0.36, by - h - 26 * u, w * 0.72, 27 * u);
+            ctx.fillRect(sx - 2 * u, by - h - 72 * u, 4 * u, 48 * u);
+            windows(sx - w / 2 + 9 * u, by - h + 14 * u, 4, 17, 11 * u, 8 * u, 7 * u, 6.5 * u, pal, 3);
+            ctx.font = `800 ${30 * u}px Archivo`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = pal.lit; ctx.fillText('€', sx, by - h - 2 * u);
+        },
+        office(sx, by, col, pal) {
+            const w = 170 * u, h = 132 * u;
+            ctx.fillStyle = col;
+            ctx.fillRect(sx - w / 2, by - h, w, h);
+            ctx.fillRect(sx + w / 2 - 4 * u, by - h * 0.62, 60 * u, h * 0.62);
+            windows(sx - w / 2 + 12 * u, by - h + 14 * u, 7, 6, 13 * u, 10 * u, 8.5 * u, 8 * u, pal, 5);
+            const px = sx - 30 * u, py = by - h - 6 * u;
+            ctx.strokeStyle = col; ctx.lineWidth = 6 * u;
+            ctx.beginPath(); ctx.arc(px, py - 26 * u, 10 * u, Math.PI, 0); ctx.lineTo(px + 10 * u, py - 18 * u); ctx.moveTo(px - 10 * u, py - 26 * u); ctx.lineTo(px - 10 * u, py - 18 * u); ctx.stroke();
+            ctx.fillStyle = col; rr(px - 17 * u, py - 20 * u, 34 * u, 26 * u, 3 * u); ctx.fill();
+            ctx.fillStyle = pal.lit; circle(px, py - 9 * u, 3.6 * u); ctx.fill();
+        },
+        board(sx, by, col) {
+            ctx.fillStyle = col;
+            ctx.fillRect(sx - 60 * u, by - 70 * u, 6 * u, 70 * u);
+            ctx.fillRect(sx + 54 * u, by - 70 * u, 6 * u, 70 * u);
+            rr(sx - 96 * u, by - 168 * u, 192 * u, 100 * u, 6 * u); ctx.fill();
+            ctx.fillStyle = '#0d0b1c'; rr(sx - 88 * u, by - 160 * u, 176 * u, 84 * u, 3 * u); ctx.fill();
+            ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            ctx.font = `850 ${31 * u}px Archivo`; ctx.fillStyle = rgba(COL.yellow);
+            ctx.fillText('20 000+', sx, by - 108 * u);
+        },
+        lab(sx, by, col, pal) {
+            const w = 200 * u, h = 100 * u;
+            ctx.fillStyle = col; ctx.fillRect(sx - w / 2, by - h, w, h);
+            ctx.fillStyle = pal.lit;
+            for (let i = 0; i < 5; i++) { circle(sx - w / 2 + 26 * u + i * 37 * u, by - h + 38 * u, 11 * u); ctx.fill(); }
+            const mx = sx + 18 * u, my = by - h;
+            ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineCap = 'round';
+            rr(mx - 50 * u, my - 14 * u, 100 * u, 15 * u, 4 * u); ctx.fill();
+            ctx.lineWidth = 15 * u;
+            ctx.beginPath(); ctx.moveTo(mx + 30 * u, my - 12 * u); ctx.quadraticCurveTo(mx + 52 * u, my - 70 * u, mx + 24 * u, my - 112 * u); ctx.stroke();
+            ctx.fillRect(mx - 34 * u, my - 58 * u, 68 * u, 9 * u);
+            ctx.lineWidth = 17 * u; ctx.beginPath(); ctx.moveTo(mx - 2 * u, my - 70 * u); ctx.lineTo(mx + 24 * u, my - 140 * u); ctx.stroke();
+            ctx.lineWidth = 10 * u; ctx.beginPath(); ctx.moveTo(mx + 24 * u, my - 140 * u); ctx.lineTo(mx + 32 * u, my - 160 * u); ctx.stroke();
+            ctx.lineWidth = 9 * u; ctx.beginPath(); ctx.moveTo(mx - 2 * u, my - 70 * u); ctx.lineTo(mx - 4 * u, my - 62 * u); ctx.stroke();
+            ctx.fillStyle = 'rgba(120,230,255,.9)'; circle(mx - 4 * u, my - 52 * u, 4.5 * u); ctx.fill();
+        },
+        antenna(sx, by, col) {
+            ctx.strokeStyle = col; ctx.lineWidth = 4 * u; ctx.lineCap = 'butt';
+            ctx.beginPath();
+            ctx.moveTo(sx - 26 * u, by); ctx.lineTo(sx - 4 * u, by - 230 * u);
+            ctx.moveTo(sx + 26 * u, by); ctx.lineTo(sx + 4 * u, by - 230 * u);
+            for (let i = 0; i < 9; i++) {
+                const y1 = by - i * 25 * u, y2 = by - (i + 1) * 25 * u;
+                const w1 = 26 * u - (22 * u * i) / 9, w2 = 26 * u - (22 * u * (i + 1)) / 9;
+                ctx.moveTo(sx - w1, y1); ctx.lineTo(sx + w2, y2);
+                ctx.moveTo(sx + w1, y1); ctx.lineTo(sx - w2, y2);
+            }
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(255,70,60,1)'; circle(sx, by - 236 * u, 5 * u); ctx.fill();
+            for (let i = 0; i < 3; i++) {
+                const r = (24 + i * 22) * u;
+                ctx.strokeStyle = `rgba(255,255,255,${0.55 - i * 0.15})`; ctx.lineWidth = 2.4 * u;
+                ctx.beginPath(); ctx.arc(sx, by - 236 * u, r, -2.4, -0.7); ctx.stroke();
+            }
+        },
+        glass(sx, by, col, pal) {
+            const w = 150 * u, h = 214 * u;
+            ctx.fillStyle = col;
+            ctx.beginPath(); ctx.moveTo(sx - w / 2, by); ctx.lineTo(sx - w / 2, by - h + 34 * u); ctx.lineTo(sx + w / 2, by - h); ctx.lineTo(sx + w / 2, by); ctx.fill();
+            ctx.fillStyle = pal.lit;
+            for (let i = 0; i < 11; i++) { const y = by - 18 * u - i * 17 * u; ctx.fillRect(sx - w / 2 + 10 * u, y - 6 * u, w - 20 * u, 6 * u); }
+        }
+    };
+
+    // colline proche
+    fillRidge(...NEAR, 'near');
+    // arbres ronds, en évitant les bâtiments
+    ctx.fillStyle = layerGrad('near');
+    for (let i = 0; i < 70; i++) {
+        if (hash(i, 21) < 0.42) continue;
+        const xm = (i + hash(i, 22) * 0.6) * 3.1;
+        if (STOPS.some((s) => s.land && Math.abs(s.x - xm) < 9)) continue;
+        const gy = mm(ridge(xm, ...NEAR) + 0.3), r = mm(0.85 + hash(i, 23) * 0.7), x = mm(xm);
+        ctx.fillRect(x - r * 0.12, gy - r * 1.6, r * 0.24, r * 1.6);
+        circle(x, gy - r * 1.9, r); ctx.fill();
+        circle(x - r * 0.55, gy - r * 1.55, r * 0.7); ctx.fill();
+        circle(x + r * 0.6, gy - r * 1.6, r * 0.75); ctx.fill();
+    }
+    for (const s of STOPS) {
+        if (!s.land) continue;
+        const c = colsAt(s.x), night = nightAt(s.x);
+        const glow = Math.max(night, (1 - smooth(500, 2800, worldX(s.x))) * 0.75);
+        const reflect = mix(c.sky.mid, COL.white, 0.25);
+        const pal = { lit: rgba(mix(reflect, COL.warm, glow), 0.6 + 0.35 * glow), off: rgba(mix(reflect, c.near, 0.5 + 0.5 * glow), 0.5) };
+        const by = mm(ridge(s.x, ...NEAR) + 0.5);
+        LAND[s.land](mm(s.x), by, rgba(c.near), pal);
+    }
+
+    // ---- L'arrivée : l'arche rouge du site.
+    {
+        const sx = mm(197), gy = mm(46.1), pw = mm(1.25), h = mm(10.6), span = mm(13.5);
+        ctx.fillStyle = rgba(mix(COL.red, INK, 0.3));
+        rr(sx - span / 2 - pw / 2, gy - h, pw, h + mm(0.4), pw / 2); ctx.fill();
+        rr(sx + span / 2 - pw / 2, gy - h, pw, h + mm(0.4), pw / 2); ctx.fill();
+        ctx.fillStyle = rgba(COL.red);
+        rr(sx - span / 2 - pw / 2 - mm(0.3), gy - h - mm(1.3), span + pw + mm(0.6), mm(2.8), mm(1.4)); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = `850 ${mm(1.55)}px Archivo`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ARRIVÉE', sx, gy - h + mm(0.1));
+    }
+
+    // ---- Le sol, et le profil de la course (comme la barre du bas du site).
+    const GY = 46.1;
+    ctx.fillStyle = layerGrad('ground');
+    ctx.fillRect(0, mm(GY), W, H - mm(GY));
+    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(0, mm(GY), W, mm(0.35));
+    const prof = (xm) => 49 - 0.7 * Math.sin(xm * 0.06 + 0.8) - 0.4 * Math.sin(xm * 0.17 + 2.1);
+    ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = mm(0.3); ctx.setLineDash([mm(0.9), mm(0.7)]);
+    ctx.beginPath();
+    for (let xm = 4; xm <= 204; xm += 0.5) (xm === 4 ? ctx.moveTo : ctx.lineTo).call(ctx, mm(xm), mm(prof(xm)));
+    ctx.stroke(); ctx.setLineDash([]);
+
+    // ---- Jonathan et son chien, dessinés par le style du site, entre 2025 et l'arrivée.
+    const S = window.GStyles && window.GStyles['cartoon-chien'];
+    if (S) {
+        const xr = 170.5, c = colsAt(xr), Ur = mm(12.6) / 119;
+        const pal = { ink: rgba(c.ink), sky: { top: c.sky.top, mid: c.sky.mid, bot: c.sky.bot }, ground: c.ground, night: nightAt(xr) };
+        const base = { dir: 1, t: 0.35, ready: 0, cheer: 0, lift: 0, variant: 0, U: Ur, s: 1, pal };
+        const ph = 0.9;
+        ctx.save(); const rn = S.runner(ctx, { ...base, x: mm(xr), gy: mm(GY + 0.15), ph }); ctx.restore();
+        ctx.save(); const dg = S.dog(ctx, { ...base, x: mm(xr) + 96 * Ur, gy: mm(GY + 0.15), ph: ph * 1.08 + 0.4 }); ctx.restore();
+        ctx.save(); S.leash(ctx, rn.waist, dg.harness, base); ctx.restore();
+    }
+
+    // ---- Le dossard « JA », à la place réservée à gauche du nom.
+    {
+        const hb = document.getElementById('hero').getBoundingClientRect(), b = document.getElementById('bibSpace').getBoundingClientRect();
+        const px2mm = 25.4 / 96, x = mm((b.left - hb.left) * px2mm), y = mm((b.top - hb.top) * px2mm), w = mm(11), h = mm(8);
+        ctx.fillStyle = 'rgba(21,18,43,.35)'; rr(x, y + mm(0.6), w, h, mm(0.8)); ctx.fill();
+        ctx.fillStyle = '#fff'; rr(x, y, w, h, mm(0.8)); ctx.fill();
+        ctx.fillStyle = rgba(INK);
+        for (const [dx, dy] of [[1.35, 1.35], [9.65, 1.35], [1.35, 6.65], [9.65, 6.65]]) { circle(x + mm(dx), y + mm(dy), mm(0.36)); ctx.fill(); }
+        ctx.font = `850 ${mm(3.2)}px Archivo`; if ('fontStretch' in ctx) ctx.fontStretch = 'expanded';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('JA', x + w / 2, y + h / 2 + mm(0.15));
+        if ('fontStretch' in ctx) ctx.fontStretch = 'normal';
+    }
+
+    document.getElementById('hero').style.backgroundImage = `url(${cv.toDataURL('image/jpeg', 0.9)})`;
+
+    // ---- Photos : réduites à la taille d'impression (≈ 300 dpi) pour un PDF léger.
+    const shrink = (img) => new Promise((res) => {
+        const go = () => {
+            const r = img.getBoundingClientRect(), dpi = 300 / 96;
+            const tw = Math.round(r.width * dpi * 1.15), th = Math.round(r.height * dpi * 1.15);
+            const [fx, fy, fw, fh] = (img.dataset.crop || '0,0,1,1').split(',').map(Number);
+            const sw = img.naturalWidth * fw, shh = img.naturalHeight * fh;
+            const sc = Math.min(1, Math.max(tw / sw, th / shh));
+            if (!img.naturalWidth) return res();
+            const c = document.createElement('canvas');
+            c.width = Math.round(sw * sc); c.height = Math.round(shh * sc);
+            c.getContext('2d').drawImage(img, img.naturalWidth * fx, img.naturalHeight * fy, sw, shh, 0, 0, c.width, c.height);
+            img.onload = () => res(); img.src = c.toDataURL('image/jpeg', 0.86);
+        };
+        if (img.complete) go(); else img.onload = go;
+    });
+    await Promise.all([...document.querySelectorAll('.face, .shots img')].map(shrink));
+
+    // ---- Balises et libellés du profil de course (vrai texte, au-dessus de l'image).
+    const course = document.getElementById('course');
+    for (const s of STOPS) {
+        const el = document.createElement('div');
+        el.className = 'stop';
+        el.style.left = s.x + 'mm';
+        const mk = s.mark === 'rect' ? 'mk' : 'mk mk-' + s.mark;
+        el.innerHTML = `<span class="plate"><i class="${mk}"${s.c ? ` style="--m: var(--${s.c})"` : ''}></i></span><b>${s.label}</b>${s.org ? `<small>${s.org}</small>` : ''}`;
+        course.appendChild(el);
+    }
+    document.title = 'CV — Jonathan Atton';
+    document.documentElement.dataset.ready = '1';
+})();
+</script>
 </body>
 </html>
