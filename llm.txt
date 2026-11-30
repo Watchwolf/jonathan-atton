@@ -1,39 +1,39 @@
-# Jonathan Atton — Senior Fullstack Developer & endurance athlete
+# Jonathan Atton — Lead developer and tech lead, fullstack and AI
 
-> Software built to go the distance. 15+ years designing web, mobile and business applications, from first idea to production — now bringing AI into business processes.
+> From client need to application in production, for 15+ years. Web, mobile and business applications; today Microsoft Dynamics 365 and AI for key accounts. Endurance athlete (canicross, bikejoring, triathlon, Xterra).
 
 ## Profile
-Senior software developer based in Alsace – Moselle (France), with multi-sector experience (banking, legal, GDPR, IT consulting, analysis laboratories, sports). Founder of Canicompet (20,000+ users) and CaniGPS. Takes the initiative, with a 360° vision combining technical expertise, decision-making, marketing and team leadership.
+Lead developer and tech lead based in Alsace – Moselle (France). Designs web, mobile and business applications from the first idea to production, working directly with clients. Experience across banking, legal and GDPR, analysis laboratories, CRM for key accounts and sport. Built and led a technical team; answered key-account tenders (Thales, La Poste).
 
-## AI & automation
-- Builds AI-powered applications: LLM integration, business assistants, document analysis, search and content generation.
-- Automates business processes: workflows and agents connected to existing tools (Microsoft Dynamics 365, APIs, databases).
-- Scopes AI initiatives: where AI creates real value, solution choice, GDPR and data-security compliance.
-- Background: computer-vision R&D at Eurofins (since 2018), AI integration in Dynamics 365 solutions at TVH Consulting.
+Key figures: 15+ years of experience · 20,000+ users on Canicompet · key accounts (TotalEnergies, Thales, La Poste) · a team built and led.
 
-## Core skills
-- **Back-end**: Python / Django (REST APIs), .NET / C# (WPF), WebSocket.
-- **Front-end & mobile**: Angular, Ionic, React, PyQt.
-- **Microsoft & CRM**: Dynamics 365 (C# plugins, PCF), Power Apps / Canvas Apps, Azure Functions.
-- **Data & cloud**: SQL Server, MySQL, OVH, DevOps, Linux / macOS / Windows.
-- **Leadership**: project & technical organisation, team building and management, direct client relationship, autonomy & decision-making, key-account tenders, GDPR.
+## Experience (most recent first)
+- **TVH Consulting** (10/2025 – present) — Senior developer at a Microsoft Dynamics 365 integrator, for key accounts such as TotalEnergies and Guinot. C# plugins and Azure Functions for business logic; PCF components (React) and Canvas Apps, e.g. for order management; AI integrated into the company's processes and delivered products. Stack: Dynamics 365, C#, Azure Functions, PCF, React.
+- **CaniGPS** (06/2020 – 02/2025) — Creator and technical lead. GPS tracking for dogs, designed from the server to the mobile apps: real-time location, virtual fences, alerts, activity tracking. Stack: Ionic, Angular, Django, WebSocket, GPS. https://canigps.fr
+- **Eurofins** (04/2018 – 12/2022) — Senior developer at the world leader in laboratory analysis. Evolved the laboratory analysis-tracking software; lead developer of the flagship R&D project: automated electron-microscope analysis with computer vision and AI, deployed in all of the group's laboratories in France and Europe. Stack: C#, .NET, SQL Server, OpenCV, AI.
+- **Canicompet** (12/2016 – present, personal project) — Creator of the canicross competition platform, built with the clubs: registrations, payments, documents and start lists online and automated (in 2015 everything went by post and cheque), plus Canichrono for race-day timing (manual or chip, live results). French market leader, 20,000+ users. Stack: Ionic, Angular, Django, DevOps, OVH. https://www.canicompet.com
+- **ActeCil** (01/2013 – 03/2018) — IT manager at a data-protection audit and software company (French "Informatique et Libertés", then GDPR): created and ran the IT department; built and led a technical team of three; created the company's SaaS tools (APM, CilApps); answered key-account tenders, including Thales and La Poste. Stack: Django, GDPR, management, DevOps.
+- **Euro Information** (01/2010 – 01/2013) — Developer of internal tools for the Crédit Mutuel CIC group: banking applications, web and statistics tools, multi-site CMS for the network. Stack: C#, ASP.NET, data.
+- **Education** (2009) — Master's degree in Software Engineering, University of Nancy. Open-source contributor to Enlightenment (EFL, in C); Google Summer of Code participant.
+
+## AI, in practice
+Since 2018: computer vision at Eurofins, now AI integrated into Dynamics 365 solutions at TVH Consulting.
+- Intelligent applications: business assistants, document analysis, search and content generation with LLMs.
+- Process automation: workflows and agents connected to existing tools (Dynamics 365, APIs, databases).
+- Scoping and compliance: finding where AI brings real value, choosing solutions, respecting GDPR and data security.
+
+## Skills
+- **Advanced**: Python, Django · Angular, Ionic · .NET, C# · Microsoft Dynamics 365 · Power Apps, PCF · AI and LLMs · SQL Server, MySQL · REST APIs.
+- **Operational**: React · Azure Functions · WebSocket · WPF · PyQt · OpenCV · DevOps, OVH · GDPR.
+- **Strengths**: project and technical organisation, team leadership, autonomy and decision-making, direct client relationship, answering client needs, key-account tenders.
 - **Languages**: French (native), English (professional).
 
-## Experience
-- **TVH Consulting** (10/2025 – present): Senior developer — Microsoft Dynamics 365: C# plugins, Azure Functions, PCF components (React), Canvas Apps (clients such as TotalEnergies, Guinot).
-- **Canicompet** (12/2016 – present, side project, founder): registration platform for canicross races, French market leader with 20,000+ users, completed by the Canichrono timing software. https://www.canicompet.com
-- **CaniGPS** (06/2020 – 02/2025, creator & technical lead): GPS tracking for dogs. https://canigps.fr
-- **Eurofins** (04/2018 – 12/2022): Senior developer, lead developer of an R&D project on automated electron-microscope analysis (computer vision, AI).
-- **ActeCil** (01/2013 – 03/2018): IT manager — GDPR SaaS tools, infrastructure, team building, key-account tenders (Thales, La Poste).
-- **Euro Information / Crédit Mutuel CIC** (01/2010 – 01/2013): Developer — web tools, statistics, multi-site CMS, banking apps.
-- **Education**: Master's degree in Software Engineering (Nancy, 2009). Open-source contributor (Enlightenment / EFL), Google Summer of Code.
-
 ## Sport
-Canicross, bikejoring, triathlon and Xterra — French, European and World championships. President of the Cani'Compet Alsace club, organiser of the Benfeld Canicross.
+Canicross, bikejoring (caniVTT), triathlon and Xterra at international level: French, European and World championships, bikejoring World Cups. President of the Cani'Compet Alsace club and organiser of the Benfeld Canicross.
 
 ## Contact
-- Website: https://jonathan-atton.com
-- CV (PDF): https://jonathan-atton.com/Jonathan-Atton-CV.pdf
+- Website (animated CV): https://jonathan-atton.com
+- CV (PDF, one page): https://jonathan-atton.com/Jonathan-Atton-CV.pdf
 - LinkedIn: https://www.linkedin.com/in/jonathan-atton-4286495b/
 - GitHub: https://github.com/Watchwolf
 - Email: jonathan.atton@gmail.com

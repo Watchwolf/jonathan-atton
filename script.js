@@ -91,7 +91,7 @@
 
     const signs = Array.from(document.querySelectorAll('.sign')).map((el) => ({
         el, x: +el.dataset.x, label: el.dataset.label, mark: el.dataset.mark, color: el.dataset.color,
-        w: 0, h: 0, on: false, sc: reduce ? 1 : 0, scV: 0, ang: 0, angV: 0, px: 0, by: 0, left: 0
+        w: 0, h: 0, on: false, shown: false, sc: reduce ? 1 : 0, scV: 0, ang: 0, angV: 0, px: 0, by: 0, left: 0
     }));
     signs.forEach((s) => { s.el.style.transformOrigin = '0 0'; });
 
@@ -912,11 +912,16 @@
         for (const s of signs) {
             const px = sxOf(s.x);
             const vis = px > -s.w * 0.95 && px < W + s.w * 0.95;
+            // Hors de l'écran, le panneau n'est pas caché : il attend à sa place, le long du parcours.
+            // Les moteurs de recherche (et les lecteurs d'écran) lisent ainsi tout le CV, sans que
+            // rien ne change pour le visiteur.
+            if (!s.shown) { s.shown = true; s.el.style.visibility = 'visible'; }
             if (!vis) {
-                if (s.on) { s.on = false; s.el.style.visibility = 'hidden'; s.sc = reduce ? 1 : 0; s.scV = 0; s.ang = 0; s.angV = 0; }
+                s.on = false; s.sc = 1; s.scV = 0; s.ang = 0; s.angV = 0;
+                s.px = px; s.by = groundY(s.x) - 142 * u; s.left = px - s.w / 2;
                 continue;
             }
-            if (!s.on) { s.on = true; s.el.style.visibility = 'visible'; }
+            if (!s.on) { s.on = true; if (!reduce) { s.sc = 0; s.scV = 0; } }
             if (!reduce) {
                 s.scV += ((1 - s.sc) * 170 - s.scV * 12) * dt;
                 s.sc += s.scV * dt;
@@ -999,7 +1004,7 @@
 
     function applySigns() {
         for (const s of signs) {
-            if (!s.on) continue;
+            if (!s.shown) continue;
             const pivot = s.px - s.left;
             s.el.style.transform = `translate3d(${s.px.toFixed(1)}px,${s.by.toFixed(1)}px,0) rotate(${s.ang.toFixed(4)}rad) scale(${Math.max(0.001, s.sc).toFixed(4)}) translate(${(-pivot).toFixed(1)}px,${(-s.h).toFixed(1)}px)`;
         }
@@ -1092,7 +1097,7 @@
     const styleReady = new Promise((res) => {
         if (window.GStyles && window.GStyles[STYLE_NAME]) { res(); return; }
         const el = document.createElement('script');
-        el.src = 'characters/' + STYLE_NAME + '.js?v=20261130b'; // version : évite un ancien fichier en cache
+        el.src = 'characters/' + STYLE_NAME + '.js?v=20261130h'; // version : évite un ancien fichier en cache
         el.onload = el.onerror = () => res();
         document.head.appendChild(el);
     });
