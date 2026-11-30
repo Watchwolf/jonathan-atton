@@ -929,7 +929,8 @@
                 s.ang = clamp(s.ang + s.angV * dt, -0.2, 0.2);
             }
             const gy = groundY(s.x);
-            let by = gy - 142 * u;
+            // Sur téléphone, le panneau est planté plus haut (poteau plus long) pour dégager le coureur.
+            let by = gy - 142 * u - (W < 760 ? H * 0.09 : 0);
             const minBy = HUD_H + 10 + s.h;
             if (by < minBy) by = minBy;
             s.px = px; s.by = by;
@@ -1097,7 +1098,7 @@
     const styleReady = new Promise((res) => {
         if (window.GStyles && window.GStyles[STYLE_NAME]) { res(); return; }
         const el = document.createElement('script');
-        el.src = 'characters/' + STYLE_NAME + '.js?v=20261130h'; // version : évite un ancien fichier en cache
+        el.src = 'characters/' + STYLE_NAME + '.js?v=20261130j'; // version : évite un ancien fichier en cache
         el.onload = el.onerror = () => res();
         document.head.appendChild(el);
     });

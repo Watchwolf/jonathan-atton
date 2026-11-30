@@ -553,3 +553,40 @@ a { color: inherit; }
     .help-board p { font-size: 13px; }
     .help-pop { width: 220px; }
 }
+
+/* Téléphones : panneaux « dézoomés » (plus étroits, texte plus petit) pour laisser voir le paysage. */
+@media (max-width: 760px) {
+    .sign, .sign-profile, .sign-sport { width: min(312px, calc(100vw - 56px)); padding: 11px 13px 13px; }
+    .sign-head { margin-bottom: 6px; gap: 8px; }
+    .sign-head .mark { transform: scale(.8); }
+    .sign-when { font-size: 12.5px; }
+    .tag { padding: 2px 6px 3px; font-size: 10.5px; }
+    .sign h2 { font-size: 15.5px; }
+    .sign p, .sign li { font-size: 12px; line-height: 1.4; }
+    .sign p { margin-top: 6px; }
+    .sign .where { margin-top: 2px; font-size: 11.5px; }
+    .sign ul { margin-top: 6px; padding-left: 15px; }
+    .sign li + li { margin-top: 2px; }
+    .sign .big { font-size: 13.5px; }
+    .sign-face { width: 46px; height: 46px; }
+    .bib { gap: 8px 10px; padding-top: 8px; margin-top: 8px; }
+    .bib dt { font-size: 13.5px; }
+    .bib dd { font-size: 11px; }
+    .sign-note { font-size: 11.5px !important; }
+    .skills { gap: 7px 10px; }
+    .skills li { font-size: 11px !important; }
+    .skills b { font-size: 12px; }
+    .chips { gap: 4px; }
+    .chips li { padding: 3px 7px; font-size: 11px !important; }
+    .chips.stack { margin-top: 8px; }
+    .chips.stack li { padding: 2px 6px; font-size: 10.5px !important; }
+    .sign .level { margin: 9px 0 4px; font-size: 11px; }
+    .before-after { gap: 6px; margin-top: 7px; }
+    .before-after div { padding: 6px 8px; font-size: 11px; }
+    .before-after b { font-size: 10.5px; }
+    .sign-img { margin-top: 8px; }
+    .shots { gap: 4px; margin-top: 8px; }
+    .shots img { height: 46px; }
+    .contact li a + a { margin-left: 10px; }
+    .sign-cta { min-height: 38px; padding: 0 13px; font-size: 12.5px; margin-top: 10px; }
+}
